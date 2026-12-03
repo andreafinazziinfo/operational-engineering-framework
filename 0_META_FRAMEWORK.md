@@ -91,7 +91,7 @@ I sei framework operativi + il layer strategico coprono il ciclo **visione → p
   - [x] **Brownfield**: adozione su codebase esistente → [5_BROWNFIELD_FRAMEWORK.md](./5_BROWNFIELD_FRAMEWORK.md) · [ADR-001.md](./ADR-001.md)
   - [x] **Artefatti trasversali**: [DISCOVERY_CHECKLIST.md](./DISCOVERY_CHECKLIST.md) · [DEFINITION_OF_DONE.md](./DEFINITION_OF_DONE.md) · [DR_BACKUP_PLAN.md](./DR_BACKUP_PLAN.md) · [FRAMEWORK_MATURITY.md](./FRAMEWORK_MATURITY.md) · [security/THREAT_MODEL_TEMPLATE.md](./security/THREAT_MODEL_TEMPLATE.md)
   - [x] **Layer strategy**: [6_STRATEGY_FRAMEWORK.md](./6_STRATEGY_FRAMEWORK.md) · [executive/](./executive/README.md) · [ADR-002.md](./ADR-002.md)
-  - [x] **Self-audit documentato**: [SELF_AUDIT_2026-07-24.md](./SELF_AUDIT_2026-07-24.md)
+  - [x] **Self-audit documentato**: [HEALTH.md](./HEALTH.md) Parte 2
 
 ---
 
@@ -189,7 +189,7 @@ Prima di ogni release del manuale, verificare:
 - [x] Cross-link P2 executive corretti · maturity org in FRAMEWORK_MATURITY
 - [x] [7_COLLABORATION_FRAMEWORK.md](./7_COLLABORATION_FRAMEWORK.md) — igiene sessione/delega/verifica · [ADR-003.md](./ADR-003.md) · confine esplicito con `4_AI_AGENT` §E
 - [x] [TECHNICAL_DEBT_LEDGER.md](./TECHNICAL_DEBT_LEDGER.md) — colonna Categoria (Architetturale | Collaborazione/Tooling)
-- [x] [BENCHMARK.md](./BENCHMARK.md) — confronto esterno, distinto dal self-audit interno · fonti verificate, non a memoria
+- [x] [HEALTH.md](./HEALTH.md) Parte 1 — confronto esterno, distinto dal self-audit interno · fonti verificate, non a memoria
 - [x] [SPEC_TEMPLATE.md](./SPEC_TEMPLATE.md) — unità di lavoro implementabile, agganciato a `2_EXECUTION` Fase A
 - [x] [.claude/skills/operational-engineering-framework/SKILL.md](./.claude/skills/operational-engineering-framework/SKILL.md) — skill canonica, 8 file coperti · [ADR-004.md](./ADR-004.md) · **non ancora verificata in sessione reale** (limite dichiarato)
 - [x] [POST_MORTEM_TEMPLATE.md](./POST_MORTEM_TEMPLATE.md) — post-mortem compilabile, agganciato a `2_EXECUTION` Fase F
@@ -204,8 +204,8 @@ Prima di ogni release del manuale, verificare:
 
 | Review | Frequenza | Owner | Output |
 |--------|-----------|-------|--------|
-| Self-audit manuale (Area C) | Trimestrale | Owner manuale | Checklist `0_META` + [SELF_AUDIT](./SELF_AUDIT_2026-07-24.md) template + [scripts/check_consistency.sh](./scripts/check_consistency.sh) (verifica meccanica, non solo auto-dichiarata) + nuove voci in [SELF_IMPROVEMENT_LOG.md](./SELF_IMPROVEMENT_LOG.md) da revisionare |
-| Benchmark esterno (coerenza vs framework reali) | Trimestrale (con self-audit) | Owner manuale | [BENCHMARK.md](./BENCHMARK.md) aggiornato · fonti riverificate |
+| Self-audit manuale (Area C) | Trimestrale | Owner manuale | Checklist `0_META` + [HEALTH.md](./HEALTH.md) Parte 2 (template) + [scripts/check_consistency.sh](./scripts/check_consistency.sh) (verifica meccanica, non solo auto-dichiarata) + nuove voci in [SELF_IMPROVEMENT_LOG.md](./SELF_IMPROVEMENT_LOG.md) da revisionare |
+| Benchmark esterno (coerenza vs framework reali) | Trimestrale (con self-audit) | Owner manuale | [HEALTH.md](./HEALTH.md) Parte 1 aggiornata · fonti riverificate |
 | Strategy / portfolio | Trimestrale | CEO / CTO | [executive/PORTFOLIO_PRIORITIZATION.md](./executive/PORTFOLIO_PRIORITIZATION.md) |
 | Maturity org | Annuale (+ trimestrale light) | CTO | [FRAMEWORK_MATURITY.md](./FRAMEWORK_MATURITY.md) sezione org |
 | Compliance | Semestrale | DPO / Security | [executive/COMPLIANCE_PROGRAM.md](./executive/COMPLIANCE_PROGRAM.md) |
@@ -228,4 +228,4 @@ Valutare ogni progetto con [FRAMEWORK_MATURITY.md](./FRAMEWORK_MATURITY.md) · l
 
 ## 📌 Esito dell'Autovalutazione
 
-Il manuale copre **strategy → discovery → greenfield/brownfield → delivery → ops**, con layer executive (CEO/CTO/Fellow), layer trasversale di collaborazione owner↔AI (`7_COLLABORATION`), DoD per tier, DR, threat modeling, maturity progetto **e organizzazione**, ledger, runbook e `AGENTS.md`. **Completo per uso operativo, governance C-level e igiene di collaborazione multi-sessione** — vedi [SELF_AUDIT_2026-07-24.md](./SELF_AUDIT_2026-07-24.md) (delta 2026-09-04 per `7_COLLABORATION` in coda al documento) e [BENCHMARK.md](./BENCHMARK.md) per il confronto esterno (5.9/10, non un 5/5 auto-dichiarato).
+Il manuale copre **strategy → discovery → greenfield/brownfield → delivery → ops**, con layer executive (CEO/CTO/Fellow), layer trasversale di collaborazione owner↔AI (`7_COLLABORATION`), DoD per tier, DR, threat modeling, maturity progetto **e organizzazione**, ledger, runbook e `AGENTS.md`. **Completo per uso operativo, governance C-level e igiene di collaborazione multi-sessione** — vedi [HEALTH.md](./HEALTH.md) Parte 2 (delta 2026-09-04 per `7_COLLABORATION` in coda al documento) e [HEALTH.md](./HEALTH.md) per il confronto esterno (5.9/10, non un 5/5 auto-dichiarato).

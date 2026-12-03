@@ -48,6 +48,6 @@ GO greenfield → `1_DESIGN` · GO brownfield → `5_BROWNFIELD` ASSESSMENT
 - **Progetto**: [FRAMEWORK_MATURITY.md](./FRAMEWORK_MATURITY.md) · target minimo **3** su prod con utenti
 - **Organizzazione**: stessa sezione **maturity org** · target **≥ 3** scale-up
 
-Review trimestrale · self-audit → [SELF_AUDIT_2026-07-24.md](./SELF_AUDIT_2026-07-24.md)
+Review trimestrale · self-audit → [HEALTH.md](./HEALTH.md) Parte 2
 
 Indice: [README.md](./README.md)

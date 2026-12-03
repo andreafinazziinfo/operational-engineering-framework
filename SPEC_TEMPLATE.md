@@ -2,9 +2,9 @@
 
 **Scopo**: trasformare un piano approvato (`1_DESIGN`) in unità di lavoro che un agente — umano o AI — può eseguire senza dover reinterpretare il contesto da zero. Compila una copia di questo template per ogni voce della checklist Fase A "Task Breakdown" in [2_EXECUTION_FRAMEWORK.md](./2_EXECUTION_FRAMEWORK.md).
 
-**Perché esiste**: gap identificato in [BENCHMARK.md](./BENCHMARK.md) — il manuale aveva gate di rischio (`1_DESIGN`) e checklist di esecuzione (`2_EXECUTION` Fase A) ma nessun artefatto concreto per scomporre un design in unità implementabili, a differenza di framework spec-driven come BMAD-METHOD (PRD → architecture → stories).
+**Perché esiste**: gap identificato in [HEALTH.md](./HEALTH.md) — il manuale aveva gate di rischio (`1_DESIGN`) e checklist di esecuzione (`2_EXECUTION` Fase A) ma nessun artefatto concreto per scomporre un design in unità implementabili, a differenza di framework spec-driven come BMAD-METHOD (PRD → architecture → stories).
 
-**Ispirazione dichiarata**: pattern PRD→story di [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) (MIT license, citato in `BENCHMARK.md`) — concetto riadattato, non struttura copiata. BMAD usa ruoli nominati (PM, Architect, Dev, QA) che si passano artefatti in sequenza; questo template è pensato per un agente generalista contro gate+soglia, coerente con la guidance Anthropic su semplicità/composabilità (vedi `BENCHMARK.md`).
+**Ispirazione dichiarata**: pattern PRD→story di [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) (MIT license, citato in `HEALTH.md`) — concetto riadattato, non struttura copiata. BMAD usa ruoli nominati (PM, Architect, Dev, QA) che si passano artefatti in sequenza; questo template è pensato per un agente generalista contro gate+soglia, coerente con la guidance Anthropic su semplicità/composabilità (vedi `HEALTH.md`).
 
 ---
 
@@ -64,4 +64,4 @@
 - Pilastri richiamati → [1_DESIGN_FRAMEWORK.md](./1_DESIGN_FRAMEWORK.md)
 - Tier → [0_META_FRAMEWORK.md](./0_META_FRAMEWORK.md)
 - Verifica/delega → [7_COLLABORATION_FRAMEWORK.md](./7_COLLABORATION_FRAMEWORK.md) Aree C, D
-- Gap che questo file chiude → [BENCHMARK.md](./BENCHMARK.md) dimensione 6
+- Gap che questo file chiude → [HEALTH.md](./HEALTH.md) dimensione 6

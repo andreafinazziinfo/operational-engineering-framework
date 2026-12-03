@@ -2,8 +2,8 @@
 # Verifica meccanica del manuale — link relativi rotti + versioni "Compatibile con" disallineate.
 #
 # Perché esiste: il self-audit 2026-07-24 aveva dichiarato "✅ Eseguito" un fix di link mai
-# applicato, scoperto 6 settimane dopo per caso (vedi SELF_AUDIT_2026-07-24.md addendum,
-# BENCHMARK.md dimensione 4). Un self-audit auto-dichiarato non è verifica: questo script lo è.
+# applicato, scoperto 6 settimane dopo per caso (vedi HEALTH.md Parte 2, addendum,
+# HEALTH.md Parte 1 dimensione 4). Un self-audit auto-dichiarato non è verifica: questo script lo è.
 #
 # Uso: ./scripts/check_consistency.sh   (dalla root del repo, o da qualsiasi punto)
 # Exit code: 0 = tutto pulito, 1 = trovati problemi (lista su stdout)
@@ -96,7 +96,7 @@ SKILL_FILE=".claude/skills/operational-engineering-framework/SKILL.md"
 # Artefatti trasversali che la skill deve conoscere per pianificare/eseguire un task.
 # Non ogni file .md del repo (CHANGELOG, LICENSE, ADR storiche non servono qui) — solo
 # quelli che uno svolgimento reale di un task dovrebbe usare o aggiornare.
-EXPECTED_ARTIFACTS="SPEC_TEMPLATE.md POST_MORTEM_TEMPLATE.md BENCHMARK.md SELF_IMPROVEMENT_LOG.md NEXT_SESSION.md TECHNICAL_DEBT_LEDGER.md DEFINITION_OF_DONE.md DISCOVERY_CHECKLIST.md FAQ.md ADOPTION_GUIDE.md"
+EXPECTED_ARTIFACTS="SPEC_TEMPLATE.md POST_MORTEM_TEMPLATE.md HEALTH.md SELF_IMPROVEMENT_LOG.md NEXT_SESSION.md TECHNICAL_DEBT_LEDGER.md DEFINITION_OF_DONE.md DISCOVERY_CHECKLIST.md FAQ.md ADOPTION_GUIDE.md"
 
 MISSING_FROM_SKILL=0
 if [ -f "$SKILL_FILE" ]; then

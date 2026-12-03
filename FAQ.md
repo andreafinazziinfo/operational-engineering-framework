@@ -48,8 +48,8 @@ Se stai per affermare qualcosa di time-sensitive (versione di libreria, "best pr
 
 ## Verifica e fiducia
 
-**Perché il self-audit dice 5/5 ma `BENCHMARK.md` dice 5.9/10?**
-Sono due misure diverse per design. Il [self-audit](./SELF_AUDIT_2026-07-24.md) verifica se il manuale rispetta **le proprie regole** — per costruzione può arrivare a 5/5 senza dire nulla sul mondo esterno. [BENCHMARK.md](./BENCHMARK.md) confronta il manuale con framework reali verificati online. Nessuno dei due sostituisce l'altro.
+**Perché il self-audit dice 5/5 ma il confronto esterno in `HEALTH.md` dà 7.1/10?**
+Sono due misure diverse per design. Il self-audit ([HEALTH.md](./HEALTH.md) Parte 2) verifica se il manuale rispetta **le proprie regole** — per costruzione può arrivare a 5/5 senza dire nulla sul mondo esterno. Il confronto esterno ([HEALTH.md](./HEALTH.md) Parte 1) confronta il manuale con framework reali verificati online. Nessuno dei due sostituisce l'altro.
 
 **Cosa faccio se scopro che un pilastro è stato saltato sotto deadline?**
 Non lo nascondi: registri la scorciatoia in [TECHNICAL_DEBT_LEDGER.md](./TECHNICAL_DEBT_LEDGER.md) con trigger di revisione esplicito. Se è successo più di 2 volte su componenti sensibili, controlla il Circuit Breaker in [0_META_FRAMEWORK.md](./0_META_FRAMEWORK.md).
