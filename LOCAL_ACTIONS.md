@@ -30,11 +30,11 @@ I due file restano leggibili nella storia di questo repo pubblico. Due strade:
 
 ## 3. Configurare GitHub (10 min)
 
-- [ ] **Riattivare la CI — prima di tutto il resto.** Il workflow "Manual consistency check" è in stato `disabled_inactivity`: GitHub lo ha spento dopo 6 fallimenti settimanali del job staleness (5 ottobre → 9 novembre). Da allora nessun push, nemmeno quelli del 14 novembre, e nemmeno la PR dell'audit, ha fatto girare un check. Riattivalo da Actions → "Manual consistency check" → **Enable workflow**, poi rilancia i job della PR (o un push vuoto sul branch).
+- [x] **Riattivare la CI — prima di tutto il resto.** *(fatto 2026-12-03 dalla sessione cloud su tua richiesta; primo run sulla PR verde su tutti e 3 i job.)* Il workflow "Manual consistency check" è in stato `disabled_inactivity`: GitHub lo ha spento dopo 6 fallimenti settimanali del job staleness (5 ottobre → 9 novembre). Da allora nessun push, nemmeno quelli del 14 novembre, e nemmeno la PR dell'audit, ha fatto girare un check. Riattivalo da Actions → "Manual consistency check" → **Enable workflow**, poi rilancia i job della PR (o un push vuoto sul branch).
 - [ ] **Secret `LEAK_DENYLIST`** (Settings → Secrets and variables → Actions): un termine per riga — nomi di progetti, host, provider, luoghi che non devono comparire nel manuale. Senza secret il Check 5 va in SKIP in CI.
 - [ ] **File locale `.leak-denylist`** con gli stessi termini (è in `.gitignore`), così il check gira anche sul tuo computer e nell'hook post-edit.
 - [ ] **Notifiche dei workflow falliti**: il job `staleness-check` fallisce da inizio ottobre senza che nessuno se ne sia accorto. Controlla in Settings personali → Notifications → Actions che le notifiche per i workflow falliti siano attive (per i workflow schedulati GitHub notifica chi ha modificato per ultimo il cron).
-- [ ] Al primo run della PR, controllare che il job `secret-scan` (gitleaks) sia verde: in cloud non è stato possibile eseguirlo prima.
+- [x] Al primo run della PR, controllare che il job `secret-scan` (gitleaks) sia verde *(verde il 2026-12-03, storia completa scansionata)*.
 
 ## 4. Test live degli hook (15 min)
 
