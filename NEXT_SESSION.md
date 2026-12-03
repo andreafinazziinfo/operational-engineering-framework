@@ -6,6 +6,7 @@
 
 ## 🎯 Primo task esplicito per la prossima sessione
 
+0. **Riattivare il workflow CI** (stato `disabled_inactivity` da novembre: nessun check gira, nemmeno sulle PR) — [LOCAL_ACTIONS.md](./LOCAL_ACTIONS.md) §3.
 1. **Completare [LOCAL_ACTIONS.md](./LOCAL_ACTIONS.md)** — azioni dell'audit 2026-12-03 che una sessione cloud non poteva fare: conservare ADR-014/015 nel repo privato, decidere sulla storia pubblica, creare il secret `LEAK_DENYLIST`, attivare le notifiche dei workflow falliti, test live degli hook, primo tag.
 2. **Verificare che il job CI `secret-scan` (gitleaks) sia verde** sulla PR dell'audit: mai eseguito prima, nemmeno in locale.
 3. **Riaprire il loop di auto-miglioramento**: il log era fermo da 90 giorni. Almeno una voce reale dopo la prossima sessione di lavoro su un fork.
