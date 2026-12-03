@@ -18,6 +18,10 @@ on:
     - cron: '0 6 * * 1'
   workflow_dispatch: {}
 
+# Permessi minimi di default; il job `alarm` ne alza uno solo (issues: write).
+permissions:
+  contents: read
+
 jobs:
   check-consistency:
     runs-on: ubuntu-latest
@@ -69,3 +73,63 @@ jobs:
           INCLUDE_STALENESS_CHECK=1 ./scripts/check_consistency.sh
         env:
           LEAK_DENYLIST: ${{ secrets.LEAK_DENYLIST }}
+
+  alarm:
+    # Perché esiste: il 2026-10-05 -> 2026-11-09 `staleness-check` è fallito 6 lunedì di fila
+    # senza che l'owner se ne accorgesse (lavora spesso da cellulare e non apre il repo),
+    # finché GitHub ha disabilitato il workflow per inattività (SELF_IMPROVEMENT_LOG.md #16).
+    # Un job rosso non raggiunge nessuno: un issue sì, arriva come notifica push sull'app mobile.
+    #
+    # Regole (volutamente minime):
+    #  - mai sulle PR, solo su main (push, schedule) e su dispatch manuale da main;
+    #  - job fallito  -> issue con label `ci-alarm`; se ne esiste già uno aperto, commento (niente duplicati);
+    #  - verde        -> chiude l'issue aperto SOLO se `staleness-check` è girato ed è verde
+    #                    (schedule/dispatch): un push verde non può spegnere un allarme staleness.
+    #                    Un allarme nato da un push si chiude quindi al lunedì verde o con un dispatch manuale.
+    needs: [check-consistency, staleness-check]
+    if: ${{ always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      FAILED: ${{ contains(needs.*.result, 'failure') }}
+      CONSISTENCY: ${{ needs.check-consistency.result }}
+      STALENESS: ${{ needs.staleness-check.result }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      EVENT: ${{ github.event_name }}
+      OWNER: ${{ github.repository_owner }}
+    steps:
+      - name: Open, update or close the ci-alarm issue
+        run: |
+          set -euo pipefail
+          # Idempotente: --force aggiorna la label se esiste già.
+          gh label create ci-alarm --force --color B60205 \
+            --description "Allarme automatico dalla CI (check-consistency / staleness-check)"
+          OPEN=$(gh issue list --label ci-alarm --state open --json number --jq '.[0].number // empty')
+          SUMMARY="Evento: \`$EVENT\` · check-consistency: \`$CONSISTENCY\` · staleness-check: \`$STALENESS\`
+          Run: $RUN_URL"
+          BODY="Un job della CI è fallito su main. Se resta ignorato GitHub può disabilitare il workflow per inattività (vedi SELF_IMPROVEMENT_LOG.md #16).
+          $SUMMARY"
+
+          if [ "$FAILED" = "true" ]; then
+            if [ -n "$OPEN" ]; then
+              gh issue comment "$OPEN" --body "Ancora rosso.
+          $SUMMARY"
+            else
+              # Assegnato al proprietario del repo: la doc GitHub elenca le assegnazioni tra le
+              # cause di push su GitHub Mobile (guardare il repo non basta a garantirle).
+              # Se l'assegnazione fallisce (es. repo di organizzazione) si crea l'issue senza.
+              gh issue create --label ci-alarm --assignee "$OWNER" \
+                --title "CI rossa: check-consistency / staleness-check" \
+                --body "$BODY" \
+              || gh issue create --label ci-alarm \
+                --title "CI rossa: check-consistency / staleness-check" \
+                --body "$BODY"
+            fi
+          elif [ -n "$OPEN" ] && [ "$STALENESS" = "success" ]; then
+            gh issue comment "$OPEN" --body "Tornato verde.
+          $SUMMARY"
+            gh issue close "$OPEN"
+          fi
