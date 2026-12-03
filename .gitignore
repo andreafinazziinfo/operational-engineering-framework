@@ -7,3 +7,6 @@ Thumbs.db
 # sorgente nel workflow, non serve committare l'HTML/JSON rigenerabile)
 archify-out/*.html
 archify-out/*.visual-check.*
+
+# Denylist locale per check_consistency.sh Check 5 (mai committare: elenca i nomi da non pubblicare)
+.leak-denylist

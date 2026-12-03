@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/check-destructive-git.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-destructive-git.sh",
             "if": "Bash(git *)",
             "timeout": 10,
             "statusMessage": "Verifico comandi git distruttivi (ADR-005)..."
@@ -20,7 +20,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/check-framework-edit.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-framework-edit.sh",
             "timeout": 15,
             "statusMessage": "Verifico coerenza manuale dopo l'edit (ADR-005)..."
           }
@@ -32,7 +32,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/check-next-session.sh",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-next-session.sh",
             "timeout": 5
           }
         ]

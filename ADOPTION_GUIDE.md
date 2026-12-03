@@ -40,7 +40,21 @@ git add docs/framework .gitmodules
 
 Pin a un **commit esplicito**, non a un branch che si aggiorna da solo (coerente con `ADR-006`: "aggiornato deliberatamente"). Usa l'ultimo commit del canonico salvo motivo specifico per non farlo — una migrazione ha inizialmente pinnato un commit di 2 versioni indietro senza motivo, corretto dopo.
 
-**Il submodule porta l'intero repo canonico**, non un sottoinsieme curato — `ADR-006` parla di "contenuto canonico puro" come intento, ma un submodule git non permette un checkout parziale. Aspettati quindi file con lo stesso nome (es. `CHANGELOG.md`, `TECHNICAL_DEBT_LEDGER.md`) sia dentro il submodule (parlano del manuale) sia nella cartella project-specific del passo 2 (parlano del tuo progetto) — è normale, non un bug.
+**Il submodule porta l'intero repo canonico**, non un sottoinsieme curato — `ADR-006` parla di "contenuto canonico puro" come intento, ma un submodule git clona sempre l'intero repo; un checkout parziale è però possibile con lo sparse-checkout (sotto-sezione seguente). Aspettati quindi file con lo stesso nome (es. `CHANGELOG.md`, `TECHNICAL_DEBT_LEDGER.md`) sia dentro il submodule (parlano del manuale) sia nella cartella project-specific del passo 2 (parlano del tuo progetto) — è normale, non un bug.
+
+#### 4b. (Opzionale) Escludere `executive/` nei fork tecnici
+
+Il layer C-level (`executive/`, 13 artefatti) non serve a un fork puramente tecnico. Si può non materializzarlo nella working tree del submodule con lo sparse-checkout (il contenuto resta nel repo del submodule, non nella cartella):
+
+```
+git -C docs/framework sparse-checkout set --no-cone '/*' '!/executive/'
+```
+
+Verificato con git 2.43.0 su un submodule di prova (`git submodule add` del repo canonico, poi il comando sopra, `rc=0`): `docs/framework/executive/` sparisce, tutto il resto (incluso `.claude/`) resta; `git status` del progetto consumer non mostra modifiche aggiuntive. Dopo `git submodule update --remote` l'esclusione persiste.
+
+- **Non è versionato dal progetto consumer**: la config sparse vive in `.git/modules/<submodule>/info/sparse-checkout`. Chi clona con `--recurse-submodules` vede `executive/` e deve rieseguire il comando (documentalo nel README del progetto o in uno script di setup).
+- **Per annullare**: `git -C docs/framework sparse-checkout disable`.
+- **Effetto collaterale**: i link relativi verso `executive/` (es. in `README.md`, `AGENTS.md`, `6_STRATEGY`) risultano rotti nella working tree, e `check_consistency.sh` lanciato dal submodule li segnalerà. Su un fork tecnico è atteso; non "correggere" i link nel submodule.
 
 ### 5. Ricrea la skill alla radice del progetto — mai dentro il submodule
 

@@ -5,8 +5,8 @@
 **Alias canonico**: `4_AI_AGENT`  
 **File**: `4_AI_AGENT_FRAMEWORK.md`  
 **Prerequisito**: Esistono `0_META`, `6_STRATEGY`, `1_DESIGN`, `2_EXECUTION`, `3_OPERATIONS`, `5_BROWNFIELD`, `7_COLLABORATION` (vedi [README.md](./README.md))  
-**Versione**: 1.7  
-**Ultima modifica**: 2026-09-04  
+**Versione**: 1.8  
+**Ultima modifica**: 2026-12-03  
 **Compatibile con**: `0_META` v1.7, `6_STRATEGY` v1.0, `1_DESIGN` v3.4, `2_EXECUTION` v2.3, `3_OPERATIONS` v1.1, `5_BROWNFIELD` v1.1, `7_COLLABORATION` v1.3  
 **Relazione con `7_COLLABORATION`**: questo documento governa come un agente applica il manuale a **un task** (cadenza per-task). `7_COLLABORATION` governa come owner e agente(i) lavorano insieme **nel tempo**, attraverso sessioni (cadenza per-sessione) — caricalo una volta a inizio sessione, prima del primo task.  
 **Differenza col Meta-Governance**: `0_META` governa **il contenuto** del manuale (chi lo modifica, quando). Questo documento governa **come** un agente AI lo **legge e lo usa** in una sessione di lavoro reale.
@@ -167,6 +167,25 @@ Task: ottimizzare query ordini | BROWNFIELD/INCREMENTAL | STANDARD | Profiling p
 - [ ] GO Discovery **senza** riferimento portfolio/roadmap su prod revenue → stop · [6_STRATEGY](./6_STRATEGY_FRAMEWORK.md)
 - [ ] Task chiuso senza verifica [DEFINITION_OF_DONE.md](./DEFINITION_OF_DONE.md) per tier
 - [ ] Circuit breaker della collaborazione attivato (`7_COLLABORATION` — perdita working tree, dato fabbricato non verificato, babysitting infra ripetuto) → stop, audit Area D di `7_COLLABORATION`
+
+---
+
+## 🧭 DISCIPLINA DI IMPLEMENTAZIONE
+
+Principi di comportamento per ridurre gli errori tipici degli agenti nella **fase di codifica** (dentro la Fase C di `2_EXECUTION`, dopo che tier e intento sono dichiarati). Condensati e adattati da [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (`CLAUDE.md`, licenza **MIT**), a loro volta basati su osservazioni pubbliche di Andrej Karpathy sui difetti dei coding agent. Non sono nuovi gate: si innestano su quelli esistenti.
+
+**Bilanciamento col tier**: i principi spingono verso la cautela; su task **LIGHT** si usa il giudizio e non si blocca il lavoro per domande banali (vedi [QUICK_LIGHT.md](./QUICK_LIGHT.md)). Su STANDARD/CRITICO valgono per intero.
+
+| Principio | Regola operativa | Si aggancia a |
+|-----------|------------------|---------------|
+| **1. Pensare prima di codificare** | Esplicita le assunzioni; se esistono più interpretazioni, presentale invece di sceglierne una in silenzio; se una via più semplice esiste, dillo; se qualcosa non è chiaro, fermati e chiedi. Su LIGHT: scegli l'interpretazione più ragionevole, dichiarala, procedi — blocca solo se cambia il tier | Declaration of Intent (C) · "se incerto: dichiarare e chiedere conferma" (A) |
+| **2. Semplicità prima** | Il codice minimo che risolve il problema: niente funzionalità non richieste, niente astrazioni per codice usato una volta, niente configurabilità o gestione di errori per scenari impossibili. Se 200 righe potevano essere 50, riscrivi | Anti-over-building · [HEALTH.md](./HEALTH.md) dimensione 8 (semplicità) |
+| **3. Modifiche chirurgiche** | Tocca solo ciò che serve; non "migliorare" codice, commenti o formattazione adiacenti; rispetta lo stile esistente; segnala il codice morto non tuo senza cancellarlo; rimuovi solo ciò che le *tue* modifiche hanno reso inutilizzato. Test: ogni riga cambiata risale alla richiesta | Diff ≤ 400 righe (`2_EXECUTION` D) · Escalation su scope creep (E) |
+| **4. Esecuzione guidata da obiettivi verificabili** | Trasforma il task in un criterio verificabile prima di iniziare ("fix del bug" → "test che lo riproduce, poi passa"; "refactor" → "test verdi prima e dopo"). Su più passi, un piano breve con `passo → verifica` | Test strategy prima del codice (`2_EXECUTION` B) · DoD · Execution Trace (D) |
+
+**Funzionano se**: meno modifiche superflue nei diff, meno riscritture per eccesso di complessità, domande di chiarimento *prima* dell'implementazione e non dopo l'errore.
+
+**Attribuzione**: testo originale © contributori di `multica-ai/andrej-karpathy-skills`, distribuito con licenza MIT; qui riformulato in italiano e collegato ai concetti del manuale, senza copiare il documento originale.
 
 ---
 

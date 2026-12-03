@@ -7,7 +7,7 @@
 set -uo pipefail
 cat >/dev/null  # drain stdin, non ci serve il payload dell'evento
 
-FILE="NEXT_SESSION.md"
+FILE="${CLAUDE_PROJECT_DIR:-.}/NEXT_SESSION.md"
 THRESHOLD_DAYS=14
 
 if [ ! -f "$FILE" ]; then
@@ -17,7 +17,11 @@ fi
 LAST_DATE=$(grep -oE 'Ultima sessione\*\*: [0-9]{4}-[0-9]{2}-[0-9]{2}' "$FILE" | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | head -1)
 [ -z "$LAST_DATE" ] && exit 0
 
-LAST_EPOCH=$(date -d "$LAST_DATE" +%s 2>/dev/null)
+# Portabile: GNU date (Linux) → BSD date (macOS) → python3. Prima era solo `date -d`:
+# su macOS l'hook diventava un no-op silenzioso (audit 2026-12-03).
+LAST_EPOCH=$(date -d "$LAST_DATE" +%s 2>/dev/null \
+  || date -j -f %Y-%m-%d "$LAST_DATE" +%s 2>/dev/null \
+  || python3 -c "import sys,datetime;print(int(datetime.datetime.strptime(sys.argv[1],'%Y-%m-%d').timestamp()))" "$LAST_DATE" 2>/dev/null)
 [ -z "$LAST_EPOCH" ] && exit 0
 NOW_EPOCH=$(date +%s)
 DAYS=$(( (NOW_EPOCH - LAST_EPOCH) / 86400 ))

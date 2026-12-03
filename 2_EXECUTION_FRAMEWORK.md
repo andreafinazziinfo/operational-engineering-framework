@@ -7,7 +7,7 @@
 **Prerequisito**: Il piano ha superato `1_DESIGN` o `5_BROWNFIELD` Area A (brownfield) — tier in `0_META` / `4_AI_AGENT`
 **Versione**: 2.3  
 **Ultima modifica**: 2026-09-04  
-**Compatibile con**: `1_DESIGN` v3.4, `3_OPERATIONS` v1.1, `0_META` v1.7, `4_AI_AGENT` v1.7, `5_BROWNFIELD` v1.1, `7_COLLABORATION` v1.3  
+**Compatibile con**: `1_DESIGN` v3.4, `3_OPERATIONS` v1.1, `0_META` v1.7, `4_AI_AGENT` v1.8, `5_BROWNFIELD` v1.1, `7_COLLABORATION` v1.3  
 
 ---
 

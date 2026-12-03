@@ -22,7 +22,7 @@ Manuale: [README.md](../../../README.md)
 | Codebase esistente/legacy | [5_BROWNFIELD_FRAMEWORK.md](../../../5_BROWNFIELD_FRAMEWORK.md) |
 | Igiene sessione, delega, verifica cross-agente | [7_COLLABORATION_FRAMEWORK.md](../../../7_COLLABORATION_FRAMEWORK.md) |
 | Post-mortem compilabile (Fase F) | [POST_MORTEM_TEMPLATE.md](../../../POST_MORTEM_TEMPLATE.md) |
-| Confronto esterno del manuale stesso | [BENCHMARK.md](../../../BENCHMARK.md) |
+| Stato di salute del manuale (confronto esterno + self-audit) | [HEALTH.md](../../../HEALTH.md) |
 | Incidenti/gap reali → cosa è cambiato | [SELF_IMPROVEMENT_LOG.md](../../../SELF_IMPROVEMENT_LOG.md) |
 | Handover di sessione (stato attuale, non un log) | [NEXT_SESSION.md](../../../NEXT_SESSION.md) |
 | Domande frequenti umano-orientate | [FAQ.md](../../../FAQ.md) |

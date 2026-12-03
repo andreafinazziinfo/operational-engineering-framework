@@ -1,6 +1,6 @@
 # Self-Improvement Log
 
-**Scopo**: chiude la dimensione 9 di [BENCHMARK.md](./BENCHMARK.md) ("Loop di verifica efficacia") — un registro di incidenti/gap **reali**, non ipotetici, e cosa è cambiato nel manuale come conseguenza diretta. Diverso da [TECHNICAL_DEBT_LEDGER.md](./TECHNICAL_DEBT_LEDGER.md) (quello traccia scorciatoie **non ancora** risolte); questo traccia lezioni **già chiuse** con un cambiamento verificabile.
+**Scopo**: chiude la dimensione 9 di [BENCHMARK.md](./HEALTH.md) ("Loop di verifica efficacia") — un registro di incidenti/gap **reali**, non ipotetici, e cosa è cambiato nel manuale come conseguenza diretta. Diverso da [TECHNICAL_DEBT_LEDGER.md](./TECHNICAL_DEBT_LEDGER.md) (quello traccia scorciatoie **non ancora** risolte); questo traccia lezioni **già chiuse** con un cambiamento verificabile.
 
 **Owner**: owner manuale · **Revisione**: ad ogni self-audit trimestrale (`0_META` Area C)
 
@@ -110,9 +110,15 @@
 **Causa radice**: N/A (conferma, non incidente).
 **Cosa è cambiato**: `ADOPTION_GUIDE.md` scritta da questo caso reale (non teoria). Prima prova completa che il ciclo decisione→esecuzione→verifica del manuale regge su un caso reale multi-repo, non solo su modifiche al manuale stesso.
 
+### 2026-12-03 #16 — Incidente: due ADR di infrastruttura privata pubblicati nel manuale, allarme staleness ignorato
+**Tipo**: Incidente (rilevato da audit esterno, non dal manuale)
+**Cosa è successo**: il 2026-11-14 sono stati committati `ADR-014.md` e `ADR-015.md`, decisioni di un'infrastruttura privata dell'owner (topologia, sede, hardware, porte, stato dei sensori di sicurezza) — in un repo pubblico che vieta riferimenti a progetti specifici (Pilastro 8). Nessun aggiornamento di README, CHANGELOG o BENCHMARK; numerazione saltata da 006 a 014. Nello stesso periodo il job settimanale `staleness-check` (voce #9) segnalava il log fermo da oltre 30 giorni, senza che nessuno agisse.
+**Causa radice**: (1) TD-001 rimandato con la regola "costruisci il check solo se si ripresenta" — si è ripresentato e nulla lo ha intercettato; (2) un allarme CI che fallisce in un job schedulato non raggiunge nessuno se il repo non viene aperto — il job ha fallito 6 lunedì di fila (2026-10-05 → 2026-11-09), poi GitHub ha disabilitato l'intero workflow per inattività (`disabled_inactivity`), spegnendo anche i check su push: gli ADR del 14 novembre non sono mai passati da nessun controllo; (3) il manuale veniva usato come archivio per decisioni di un altro progetto.
+**Cosa è cambiato**: ADR rimossi dal repo (da spostare nel repo privato, vedi `LOCAL_ACTIONS.md`); Check 5 denylist in `check_consistency.sh` (TD-001 chiuso); `gitleaks` in CI; hook git estesi (push forzato, stash drop/clear, restore, switch) con test automatici `scripts/test_hooks.sh`; hook con `$CLAUDE_PROJECT_DIR` e data portabile. **Non risolto**: la notifica dell'allarme staleness — dipende dalle impostazioni GitHub dell'owner (vedi `LOCAL_ACTIONS.md`).
+
 ## 🔗 Collegamenti
 
-- Gap che questo file inizia a chiudere → [BENCHMARK.md](./BENCHMARK.md) dimensione 9
+- Gap che questo file inizia a chiudere → [BENCHMARK.md](./HEALTH.md) dimensione 9
 - Debito ancora aperto (diverso da lezioni chiuse) → [TECHNICAL_DEBT_LEDGER.md](./TECHNICAL_DEBT_LEDGER.md)
 - Post-mortem di progetti che consumano il manuale (diverso da questo — quello è per sistemi in produzione) → [POST_MORTEM_TEMPLATE.md](./POST_MORTEM_TEMPLATE.md)
 - Self-audit trimestrale → [0_META_FRAMEWORK.md](./0_META_FRAMEWORK.md) Area C
