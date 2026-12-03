@@ -50,12 +50,12 @@ Scala passata da 0–5 a 0–10 il 2026-09-04 su richiesta owner: non è un ×2,
 | 1 | Copertura ciclo di vita (9) | Pilastro sustainability + test strategy dedicata (gap minori, mai prioritizzati) |
 | 2 | Verificabilità (9) | Enforcement automatico delle soglie, non solo checklist manuale |
 | 3 | Protocollo agente AI (9) | Verificare gli Hooks su altri 2–3 task reali (oggi 2 su 3 verificati dal vivo) |
-| 4 | Governance (9) | Check meccanico per riferimenti a progetti specifici (TD-001) — solo se il pattern si ripresenta |
+| 4 | Governance (6) | Check 5 e CI attivi da 2026-12-03: risale quando intercettano un caso reale prima del merge, e ogni modifica passa da CHANGELOG + tag di release |
 | 5 | Igiene collaborazione (8) | Un caso con più persone reali — non manifatturabile in sessione |
 | 6 | Artefatti implementabili (5) | `SPEC_TEMPLATE.md` usato in altre 2+ occasioni reali indipendenti (oggi 1 di 3) |
 | 7 | Validazione esterna (2) | Non manifatturabile — richiede adozione reale fuori dall'owner |
 | 8 | Semplicità (7) | Osservare se l'uso sui fork consumer rivela file ridondanti da tagliare |
-| 9 | Loop di verifica (6) | Popolare `SELF_IMPROVEMENT_LOG.md` su sessioni e settimane future: un trend richiede tempo, non eventi |
+| 9 | Loop di verifica (5) | Log alimentato da sessioni reali e allarme staleness che raggiunge l'owner (notifica attiva), mai più `disabled_inactivity` |
 
 Le leve ancora costruibili (righe 3, 6, 9) non richiedono di costruire altro — Hooks e `SPEC_TEMPLATE.md` esistono — ma **uso ripetuto reale**: il framework è al punto in cui editare in isolamento rende meno che usarlo sui progetti consumer. La riga 7 è l'unica non manifatturabile dall'owner da solo.
 
@@ -71,7 +71,7 @@ Le leve ancora costruibili (righe 3, 6, 9) non richiedono di costruire altro —
 2. **Validazione esterna** — mai adottato fuori dall'uso diretto dell'owner; unico gap non manifatturabile da solo.
 3. ~~Loop di verifica efficacia~~ — **soglia multi-sessione superata** (2026-09-04): `SELF_IMPROVEMENT_LOG.md` ha voci da 2 sessioni distinte, inclusi 2 incidenti reali trovati e risolti dal loop. Non un trend consolidato.
 4. ~~Verifica meccanica del self-audit~~ — **chiuso** (2026-09-04): [scripts/check_consistency.sh](./scripts/check_consistency.sh) testato su link rotti e versioni disallineate iniettati apposta. Resta da istituzionalizzarlo nel ciclo trimestrale.
-5. **Nuovo, minore**: nessun check meccanico per riferimenti a progetti/fork specifici (Pilastro 8) — trovato per caso, [TD-001](./TECHNICAL_DEBT_LEDGER.md).
+5. ~~Nessun check meccanico per riferimenti a progetti specifici~~ — **chiuso** (2026-12-03): Check 5 denylist, dopo la seconda violazione ([SELF_IMPROVEMENT_LOG.md](./SELF_IMPROVEMENT_LOG.md) #16)
 
 ---
 
