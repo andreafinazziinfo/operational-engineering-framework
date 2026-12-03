@@ -1,59 +1,95 @@
 # Azioni locali — dopo l'audit 2026-12-03
 
-**Cosa è**: le azioni dell'audit che non si possono fare da una sessione cloud, perché servono il tuo computer, le impostazioni GitHub o una decisione irreversibile tua. Il resto è nella PR che ha aggiunto questo file.
+**Cosa è**: le azioni dell'audit che una sessione cloud non può fare, perché servono il tuo PC, le impostazioni GitHub o una decisione irreversibile tua. Tutto il resto è già su `main` (PR #1 e la PR che porta l'allarme CI, la release e `README.en.md`).
 **Quando cancellarlo**: quando tutte le caselle sono spuntate. Non è un artefatto permanente del manuale.
+**Ordine consigliato**: A dal telefono (15 min), poi B dal PC (circa 1 ora e mezza in totale).
 
 ---
 
-## 1. Spostare ADR-014 e ADR-015 nel repo privato (5 min)
+## Già fatto (2026-12-03)
 
-Sono stati rimossi da questo repo, ma il contenuto è intatto nella storia git. Dalla root del repo privato dell'infrastruttura:
+- [x] CI riattivata (era `disabled_inactivity` da novembre); primo run verde su coerenza, staleness e gitleaks
+- [x] gitleaks: storia completa scansionata, nessun segreto
+- [x] Workflow Release, allarme `ci-alarm`, Actions fissate a SHA, `README.en.md` — verificati in CI sul branch
 
-```bash
-git -C <path-di-questo-repo> show 52b2d2a:ADR-014.md > docs/adr/ADR-014.md
-git -C <path-di-questo-repo> show 52b2d2a:ADR-015.md > docs/adr/ADR-015.md
-```
+---
 
-- [ ] ADR copiati e committati nel repo privato
-- [ ] Verificato che quel repo sia davvero privato
+## A. Dal telefono (app GitHub o browser)
 
-## 2. Decidere sulla storia pubblica (decisione irreversibile)
+### A1. Pulizia branch (2 min)
+- [ ] Dopo il merge della PR verso `main`, cancellare i branch `audit/fase-0-1`, `audit/fase-3-ci` e `fix/ci-to-main`
 
-I due file restano leggibili nella storia di questo repo pubblico. Due strade:
+### A2. Secret per il controllo dei nomi (5 min)
+- [ ] Settings → Secrets and variables → Actions → New repository secret, nome `LEAK_DENYLIST`, valore: un termine per riga (nomi dei tuoi progetti, host, provider, luoghi che non devono finire nel manuale). Senza secret il Check 5 va in SKIP in CI.
+
+### A3. Notifiche (3 min)
+- [ ] Nell'app GitHub: Settings → Notifications → attive le push per **Assigned** (l'allarme `ci-alarm` arriva come issue assegnato a te, [doc](https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications))
+- [ ] Al primo issue `ci-alarm` reale: verificare che la notifica sia arrivata davvero
+
+### A4. Prima release (5 min)
+- [ ] Actions → **Release** → Run workflow, `version` = `v1.7.0`. Il workflow riesegue i check e crea tag e release con le note del CHANGELOG. L'app permette di lanciare i workflow ([changelog GitHub](https://github.blog/changelog/2024-07-30-run-workflows-set-as-workflow_dispatch-manually)); se non mostra il campo `version`, usa il browser del telefono in modalità desktop
+
+### A5. Decisione sulla storia pubblica (decisione irreversibile)
+ADR-014 e ADR-015 non sono più nel repo ma restano leggibili nella storia git pubblica.
 
 | Opzione | Cosa comporta |
 |---|---|
-| **A. Considerarli già pubblici** (consigliata) | Nessuna riscrittura. Mitighi alla fonte: riattivi il sensore syscall appena il kernel è supportato, cambi la porta di ingestione esposta, verifichi che non siano raggiungibili da internet |
-| **B. Riscrivere la storia** (`git filter-repo --path ADR-014.md --path ADR-015.md --invert-paths`, poi force push) | Irreversibile. Cambia gli hash di tutti i commit dal 2026-11-14: i submodule dei fork puntano a commit che non esistono più e vanno ri-pinnati. Copie già clonate o in cache restano |
+| **A. Considerarli già pubblici** (consigliata) | Nessuna riscrittura. Mitighi alla fonte: riattivi il sensore syscall appena il kernel è supportato, cambi la porta di ingestione esposta, verifichi che non sia raggiungibile da internet |
+| **B. Riscrivere la storia** (`git filter-repo`, poi force push) | Irreversibile. Cambia gli hash di tutti i commit dal 2026-11-14: i submodule dei fork vanno ri-pinnati. Copie già clonate o in cache restano |
 
-- [ ] Decisione presa: A / B
+- [ ] Decisione presa: A / B (se B: va fatta dal PC, chiedi una sessione dedicata)
 
-## 3. Configurare GitHub (10 min)
+---
 
-- [x] **Riattivare la CI — prima di tutto il resto.** *(fatto 2026-12-03 dalla sessione cloud su tua richiesta; primo run sulla PR verde su tutti e 3 i job.)* Il workflow "Manual consistency check" è in stato `disabled_inactivity`: GitHub lo ha spento dopo 6 fallimenti settimanali del job staleness (5 ottobre → 9 novembre). Da allora nessun push, nemmeno quelli del 14 novembre, e nemmeno la PR dell'audit, ha fatto girare un check. Riattivalo da Actions → "Manual consistency check" → **Enable workflow**, poi rilancia i job della PR (o un push vuoto sul branch).
-- [ ] **Secret `LEAK_DENYLIST`** (Settings → Secrets and variables → Actions): un termine per riga — nomi di progetti, host, provider, luoghi che non devono comparire nel manuale. Senza secret il Check 5 va in SKIP in CI.
-- [ ] **File locale `.leak-denylist`** con gli stessi termini (è in `.gitignore`), così il check gira anche sul tuo computer e nell'hook post-edit.
-- [ ] **Notifiche dei workflow falliti**: il job `staleness-check` fallisce da inizio ottobre senza che nessuno se ne sia accorto. Controlla in Settings personali → Notifications → Actions che le notifiche per i workflow falliti siano attive (per i workflow schedulati GitHub notifica chi ha modificato per ultimo il cron).
-- [x] Al primo run della PR, controllare che il job `secret-scan` (gitleaks) sia verde *(verde il 2026-12-03, storia completa scansionata)*.
+## B. Dal PC (Windows 11)
 
-## 4. Test live degli hook (15 min)
+Prerequisiti, una volta sola, in PowerShell:
 
-I test automatici (`scripts/test_hooks.sh`, 64 casi) verificano la logica, non che Claude Code attivi davvero gli hook.
+```powershell
+winget install Git.Git        # include Git Bash: gli hook sono script bash
+winget install jqlang.jq      # gli hook leggono il JSON di Claude Code con jq
+```
 
-- [ ] In una sessione Claude Code su questo repo: `/hooks` per ricaricare, poi sporca un file e chiedi `git restore <file>` → deve comparire la richiesta di conferma
-- [ ] Chiedi `git stash drop` su working tree pulito → deve chiedere conferma comunque (classe nuova)
-- [ ] Avvia la sessione da una sottocartella → gli hook devono partire lo stesso (`$CLAUDE_PROJECT_DIR`)
-- [ ] Su macOS, se lo usi: `bash scripts/test_hooks.sh` (la data ora ha il fallback BSD, mai provato su un Mac vero)
+Poi, da **Git Bash**, aggiorna il clone: `git pull`.
 
-## 5. Release e fork (20 min, dopo il merge)
+### B1. ADR-014 e ADR-015 nel repo privato dell'infrastruttura (5 min)
+Da Git Bash, nella root del repo privato:
 
-- [ ] Creare il primo tag e una release (es. `v1.7.0`), così i fork pinnano un tag e non un commit nudo (`ADR-006.md`)
-- [ ] Nei 2 fork: aggiornare il submodule al tag e i `command` in `.claude/settings.json` a `bash "$CLAUDE_PROJECT_DIR"/docs/framework/.claude/hooks/...`
-- [ ] Nei fork tecnici, opzionale: escludere `executive/` con sparse-checkout (comando verificato in `ADOPTION_GUIDE.md`)
+```bash
+mkdir -p docs/adr
+git -C <path-di-questo-repo> show 52b2d2a:ADR-014.md > docs/adr/ADR-014.md
+git -C <path-di-questo-repo> show 52b2d2a:ADR-015.md > docs/adr/ADR-015.md
+git add docs/adr && git commit -m "docs: import ADR-014/015 from the public manual"
+```
 
-## 6. Elephant-Goldfish come revisore esterno (30 min, prova)
+- [ ] ADR copiati e committati
+- [ ] Verificato su GitHub che quel repo sia **privato**
 
-Installazione a livello utente, non nel repo:
+### B2. Denylist locale (2 min)
+- [ ] Creare il file `.leak-denylist` nella root di questo repo con gli stessi termini del secret (è in `.gitignore`, non finisce mai su GitHub)
+- [ ] `bash scripts/check_consistency.sh` → il Check 5 deve dire "OK", non "SKIP"
+
+### B3. Test degli hook (20 min)
+- [ ] Da Git Bash: `bash scripts/test_hooks.sh` → deve dare `Passati: 64 · Falliti: 0`. È la prima volta che girano su Windows: se fallisce, copia l'output in una sessione Claude
+- [ ] In una sessione Claude Code su questo repo: `/hooks` per ricaricarli, modifica un file a caso e chiedi a Claude di fare `git restore <file>` → deve chiederti conferma
+- [ ] Su working tree pulito, chiedi `git stash drop` → deve chiedere conferma lo stesso (classe nuova)
+- [ ] Avvia Claude Code da una sottocartella del repo → gli hook devono partire comunque (`$CLAUDE_PROJECT_DIR`; mai verificato su Windows)
+
+### B4. Aggiornare i 2 fork (20 min, dopo A4)
+In ognuno dei due progetti che usano il manuale come submodule:
+
+```bash
+git -C docs/framework fetch --tags
+git -C docs/framework checkout v1.7.0
+git add docs/framework && git commit -m "chore: pin framework to v1.7.0"
+```
+
+- [ ] Fork 1 aggiornato · [ ] Fork 2 aggiornato
+- [ ] In `.claude/settings.json` di ciascun fork, i `command` degli hook diventano `bash "$CLAUDE_PROJECT_DIR"/docs/framework/.claude/hooks/<nome>.sh`
+- [ ] Facoltativo: nei fork tecnici, escludere `executive/` con lo sparse-checkout descritto in `ADOPTION_GUIDE.md`
+
+### B5. Elephant-Goldfish come revisore esterno (30 min, prova)
+In un terminale con Claude Code installato:
 
 ```bash
 claude plugin marketplace add google/elephant-goldfish-model
@@ -61,11 +97,10 @@ claude plugin install egm@egm
 ```
 
 - [ ] `/egm:egm-review ADR-006.md` — revisione a occhi freschi di una decisione già presa
-- [ ] `/egm:egm-review HEALTH.md` come self-audit trimestrale (quello di ottobre è stato saltato)
-- [ ] Dopo 3 usi: ha trovato qualcosa che non sapevi? Se no, disinstallalo (`claude plugin uninstall egm@egm`) e annota l'esito in `SELF_IMPROVEMENT_LOG.md`
+- [ ] `/egm:egm-review HEALTH.md` — vale come self-audit trimestrale (quello di ottobre è stato saltato)
+- [ ] Dopo 3 usi: ha trovato qualcosa che non sapevi? Se no, `claude plugin uninstall egm@egm` e annota l'esito in `SELF_IMPROVEMENT_LOG.md`
 
-Karpathy-skills **non** va installata: i suoi 4 principi sono già condensati in `4_AI_AGENT_FRAMEWORK.md` (sezione "Disciplina di implementazione").
+Karpathy-skills **non** va installata: i suoi 4 principi sono già in `4_AI_AGENT_FRAMEWORK.md` (sezione "Disciplina di implementazione").
 
-## 7. Ripartire con il log
-
-- [ ] Aggiungere almeno una voce a `SELF_IMPROVEMENT_LOG.md` dopo la prossima sessione di lavoro reale su un fork: il check staleness torna verde solo così
+### B6. Ripartire con il log (continuo)
+- [ ] Dopo la prossima sessione di lavoro reale su un fork, aggiungere una voce a `SELF_IMPROVEMENT_LOG.md`. È l'unica cosa che tiene verde il controllo di inattività, e insieme all'uso reale di `SPEC_TEMPLATE.md` è quella che alza davvero i voti in `HEALTH.md`

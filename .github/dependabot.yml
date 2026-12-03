@@ -1,0 +1,8 @@
+# Le Actions sono pinnate a SHA (vedi check-consistency.yml): Dependabot propone
+# l'aggiornamento dello SHA e del commento "# vX.Y.Z". Cadenza mensile: meno rumore.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -18,12 +18,17 @@ Formato basato su [Keep a Changelog](https://keepachangelog.com/). Le versioni s
 - [CLAUDE.md](./CLAUDE.md) — importa `AGENTS.md` per Claude Code
 - [ADOPTION_GUIDE.md](./ADOPTION_GUIDE.md) — escludere `executive/` dal submodule con sparse-checkout (verificato su git 2.43)
 - [LOCAL_ACTIONS.md](./LOCAL_ACTIONS.md) — azioni dell'audit da fare in locale (temporaneo)
+- CI: job `alarm` — se `check-consistency` o `staleness-check` falliscono su `main`, apre (o commenta) un issue `ci-alarm` assegnato all'owner; lo chiude quando `staleness-check` torna verde (incidente #16 di `SELF_IMPROVEMENT_LOG.md`)
+- `.github/workflows/release.yml` + `scripts/release_notes.sh` — release avviabile da Actions (`workflow_dispatch`, input `version`), dopo check e test hook; note dalla prima sezione di questo file
+- `.github/dependabot.yml` — aggiornamenti mensili delle GitHub Actions
+- [README.en.md](./README.en.md) — introduzione in inglese per l'adozione esterna (il manuale resta in italiano)
 
 ### Modificato
 - `README.md` da 497 a 118 righe; il diagramma dei tier di adozione brownfield spostato in `5_BROWNFIELD`
 - `check-destructive-git.sh` — classe "chiede sempre" (push forzato, `+refspec`, `stash drop/clear`, `branch -D`) e più pattern che scartano modifiche (`checkout .`, `checkout -f`, `restore`, `switch -f`, comandi dopo `|` o in subshell)
 - Hook invocati via `$CLAUDE_PROJECT_DIR` (prima path relativi); data portabile GNU/BSD/python in hook e script
 - Link storici a `BENCHMARK.md`/`SELF_AUDIT` in questo file e in `SELF_IMPROVEMENT_LOG.md` ora puntano a `HEALTH.md`
+- CI: le Actions sono pinnate a SHA completo (`checkout` v4.4.0, `gitleaks-action` v2.3.9); `README.md` linka `README.en.md`
 
 ---
 

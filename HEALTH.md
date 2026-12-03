@@ -55,7 +55,7 @@ Scala passata da 0–5 a 0–10 il 2026-09-04 su richiesta owner: non è un ×2,
 | 6 | Artefatti implementabili (5) | `SPEC_TEMPLATE.md` usato in altre 2+ occasioni reali indipendenti (oggi 1 di 3) |
 | 7 | Validazione esterna (2) | Non manifatturabile — richiede adozione reale fuori dall'owner |
 | 8 | Semplicità (7) | Osservare se l'uso sui fork consumer rivela file ridondanti da tagliare |
-| 9 | Loop di verifica (5) | Log alimentato da sessioni reali e allarme staleness che raggiunge l'owner (notifica attiva), mai più `disabled_inactivity` |
+| 9 | Loop di verifica (5) | Log alimentato da sessioni reali e allarme staleness che raggiunge l'owner (notifica attiva), mai più `disabled_inactivity`. L'allarme ora apre un issue `ci-alarm`; il voto sale solo dopo un caso reale |
 
 Le leve ancora costruibili (righe 3, 6, 9) non richiedono di costruire altro — Hooks e `SPEC_TEMPLATE.md` esistono — ma **uso ripetuto reale**: il framework è al punto in cui editare in isolamento rende meno che usarlo sui progetti consumer. La riga 7 è l'unica non manifatturabile dall'owner da solo.
 
