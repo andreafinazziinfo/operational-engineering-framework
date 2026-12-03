@@ -1,7 +1,7 @@
 # HEALTH — Stato di Salute del Manuale
 
 **Artefatto**: trasversale (non un framework numerato) · **Owner**: owner manuale
-**Ultima revisione**: 2026-09-04 (benchmark, terza revisione) · self-audit completo 2026-07-24 + addenda 2026-09-04 · **Prossima revisione**: trimestrale (`0_META` Area C)
+**Ultima revisione**: 2026-12-03 (benchmark, quarta revisione — audit esterno) · self-audit completo 2026-07-24 + addenda 2026-09-04 · **Prossima revisione**: trimestrale (`0_META` Area C)
 
 Unisce due misure **diverse per design** (ex file separati di benchmark esterno e self-audit, unificati per ridurre la sovrapposizione tra file meta):
 
@@ -34,14 +34,14 @@ Scala passata da 0–5 a 0–10 il 2026-09-04 su richiesta owner: non è un ×2,
 | 1 | Copertura ciclo di vita (strategy→ops→brownfield) | 9/10 | Più completo di AWS Well-Architected su questo asse; sustainability e test strategy restano gap minori dichiarati |
 | 2 | Verificabilità (checklist + soglie quantitative) | 9/10 | Punto di forza reale vs prosa AWS/Google; ma le soglie sono verificate a mano (self-report), non da enforcement automatico |
 | 3 | Protocollo esecuzione agente AI (intent/trace/escalation) | **9/10** | Gap "nessun enforcement deterministico" **chiuso** da [ADR-005](./ADR-005.md): 3 Hooks Claude Code, 2 verificati dal vivo (blocco git distruttivo, check post-edit), 1 solo via pipe-test. Non 10: un solo agente generalista, nessun ruolo specializzato (BMAD) |
-| 4 | Governance del manuale stesso | 9/10 | L'audit dogfooding ha trovato la violazione della regola Pilastro 8 ("zero riferimenti a progetti specifici") in 9 file, per un tempo indefinito, rilevata solo perché l'owner l'ha chiesto — non da `check_consistency.sh` ([TD-001](./TECHNICAL_DEBT_LEDGER.md)). La governance corregge quando qualcuno guarda, non ancora da sola |
+| 4 | Governance del manuale stesso | **6/10** | **2026-12-03, da 9**: la violazione si è ripetuta (ADR-014/015, infrastruttura privata pubblicata il 2026-11-14, fuori da CHANGELOG/README), rilevata da un audit esterno e non dal manuale — [SELF_IMPROVEMENT_LOG.md](./SELF_IMPROVEMENT_LOG.md) #16. Ora c'è un check automatico (Check 5, TD-001 chiuso): risale solo dopo che avrà intercettato davvero un caso. Prima: L'audit dogfooding ha trovato la violazione della regola Pilastro 8 ("zero riferimenti a progetti specifici") in 9 file, per un tempo indefinito, rilevata solo perché l'owner l'ha chiesto — non da `check_consistency.sh` ([TD-001](./TECHNICAL_DEBT_LEDGER.md)). La governance corregge quando qualcuno guarda, non ancora da sola |
 | 5 | Igiene collaborazione/sessione multi-agente | **8/10** | Prima evidenza multi-sessione: 2 sessioni delegate in parallelo su repo diversi → 2 incidenti concreti (Area B comando mutante su working tree condivisa; Area D trust boundary, un falso allarme corretto). Non 9–10: incidenti della sessione coordinatrice, non un team reale |
 | 6 | Generazione artefatti implementabili (PRD/spec/stories) | 5/10 | Prima prova d'uso: [HOOKS_ENFORCEMENT_PLAN.md](./HOOKS_ENFORCEMENT_PLAN.md) ha compilato 4 unità in formato [SPEC_TEMPLATE.md](./SPEC_TEMPLATE.md), eseguite fino a Done. 1 di ≥ 3 occasioni richieste |
 | 7 | Validazione esterna / adozione reale | 2/10 | Nessuna adozione fuori dall'owner (a parte il segnale debole dei 2 fork) |
 | 8 | Allineamento a semplicità raccomandata (Anthropic) | 7/10 | Gli Hooks seguono il pattern raccomandato (regole imposte → Hooks, non più logica nella Skill); la superficie di file però è cresciuta — 7 per la direzione, non per la quantità |
-| 9 | Loop di verifica efficacia (previene problemi reali o è overhead?) | **6/10** | [ADR-006](./ADR-006.md) non solo deciso ma **eseguito e mergiato su 2 progetti reali**, con 4 incidenti trovati e corretti in esecuzione (#11–#14 in [SELF_IMPROVEMENT_LOG.md](./SELF_IMPROVEMENT_LOG.md)). Non oltre 6: un solo giorno di osservazione, nessun trend |
+| 9 | Loop di verifica efficacia (previene problemi reali o è overhead?) | **5/10** | **2026-12-03, da 6**: log fermo 90 giorni, allarme `staleness-check` rosso senza che nessuno agisse, self-audit di ottobre saltato. Il circuit breaker scatta ma non raggiunge nessuno. Prima: [ADR-006](./ADR-006.md) non solo deciso ma **eseguito e mergiato su 2 progetti reali**, con 4 incidenti trovati e corretti in esecuzione (#11–#14 in [SELF_IMPROVEMENT_LOG.md](./SELF_IMPROVEMENT_LOG.md)). Non oltre 6: un solo giorno di osservazione, nessun trend |
 
-**Voto composito**: **7.1/10** (64/90, terza revisione 2026-09-04; era 6.3 → 6.9). Salito grazie a ADR-006 eseguito su 2 fork reali (dimensioni 5 e 9, evidenza multi-repo), non per giudizio più permissivo sulle altre.
+**Voto composito**: **6.7/10** (60/90, quarta revisione 2026-12-03: dimensioni 4 e 9 riviste al ribasso dopo un audit esterno, vedi sopra). Storico: 6.3 → 6.9 → 7.1 (2026-09-04). Salito grazie a ADR-006 eseguito su 2 fork reali (dimensioni 5 e 9, evidenza multi-repo), non per giudizio più permissivo sulle altre.
 
 ### Come alzare ogni dimensione
 

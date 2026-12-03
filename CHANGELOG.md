@@ -2,6 +2,31 @@
 
 Formato basato su [Keep a Changelog](https://keepachangelog.com/). Le versioni seguono ogni singolo documento; questo file traccia le modifiche al **set completo**.
 
+## [2026-12-03] — Audit esterno: rimozione dati privati, check anti-leak, dimagrimento
+
+### Rimosso
+- `ADR-014.md`, `ADR-015.md` (aggiunti il 2026-11-14 senza voce in questo file) — decisioni di un'infrastruttura privata, violavano il Pilastro 8. Da conservare nel repo privato: [LOCAL_ACTIONS.md](./LOCAL_ACTIONS.md) §1
+- `BENCHMARK.md`, `SELF_AUDIT_2026-07-24.md` — uniti in [HEALTH.md](./HEALTH.md)
+
+### Aggiunto
+- [HEALTH.md](./HEALTH.md) — confronto esterno + self-audit in un solo file; quarta revisione: composito 7.1 → **6.7/10** (dimensioni 4 e 9 riviste al ribasso)
+- [QUICK_LIGHT.md](./QUICK_LIGHT.md) — percorso LIGHT in una pagina, linkato da `AGENTS.md`
+- `4_AI_AGENT` **v1.8** — sezione "Disciplina di implementazione" (4 principi da `multica-ai/andrej-karpathy-skills`, MIT); "Compatibile con" aggiornato negli altri file
+- `scripts/check_consistency.sh` Check 5 — denylist di nomi progetto fuori dal repo (secret `LEAK_DENYLIST` o `.leak-denylist` gitignored); chiude TD-001
+- `scripts/test_hooks.sh` — 64 test deterministici degli hook, eseguiti in CI
+- CI: job `secret-scan` con gitleaks
+- [CLAUDE.md](./CLAUDE.md) — importa `AGENTS.md` per Claude Code
+- [ADOPTION_GUIDE.md](./ADOPTION_GUIDE.md) — escludere `executive/` dal submodule con sparse-checkout (verificato su git 2.43)
+- [LOCAL_ACTIONS.md](./LOCAL_ACTIONS.md) — azioni dell'audit da fare in locale (temporaneo)
+
+### Modificato
+- `README.md` da 497 a 118 righe; il diagramma dei tier di adozione brownfield spostato in `5_BROWNFIELD`
+- `check-destructive-git.sh` — classe "chiede sempre" (push forzato, `+refspec`, `stash drop/clear`, `branch -D`) e più pattern che scartano modifiche (`checkout .`, `checkout -f`, `restore`, `switch -f`, comandi dopo `|` o in subshell)
+- Hook invocati via `$CLAUDE_PROJECT_DIR` (prima path relativi); data portabile GNU/BSD/python in hook e script
+- Link storici a `BENCHMARK.md`/`SELF_AUDIT` in questo file e in `SELF_IMPROVEMENT_LOG.md` ora puntano a `HEALTH.md`
+
+---
+
 ## [2026-09-04] (b) — Hooks Claude Code per enforcement deterministico (ADR-005)
 
 ### Aggiunto
@@ -32,7 +57,7 @@ Formato basato su [Keep a Changelog](https://keepachangelog.com/). Le versioni s
   - Sunk cost check → `5_BROWNFIELD` Area D (Polyglot Rewrite)
   - Circle of competence → `7_COLLABORATION` Area C (Delegation)
   - Goodhart's Law → `7_COLLABORATION` Area D (Verification & Trust Boundary)
-- [BENCHMARK.md](./BENCHMARK.md) — confronto esterno vs BMAD-METHOD, panorama Spec-Driven Development 2026, AWS/Google Well-Architected, Anthropic "Building Effective Agents" · rubric a 9 dimensioni, voto composito **3.2/5** (ricalibrato 2026-09-04: +1 dopo `SPEC_TEMPLATE.md`, −1 su governance dopo la scoperta dei link rotti dichiarati falsamente risolti) · distinto apposta dal self-audit interno (quello verifica coerenza con sé stesso, questo verifica tenuta contro l'esterno)
+- [BENCHMARK.md](./HEALTH.md) — confronto esterno vs BMAD-METHOD, panorama Spec-Driven Development 2026, AWS/Google Well-Architected, Anthropic "Building Effective Agents" · rubric a 9 dimensioni, voto composito **3.2/5** (ricalibrato 2026-09-04: +1 dopo `SPEC_TEMPLATE.md`, −1 su governance dopo la scoperta dei link rotti dichiarati falsamente risolti) · distinto apposta dal self-audit interno (quello verifica coerenza con sé stesso, questo verifica tenuta contro l'esterno)
 - Scala benchmark passata da **0–5** a **0–10** (stesso giorno, su richiesta owner per più precisione) — ogni dimensione ripensata da zero, non solo raddoppiata: voto composito **6.3/10** (dopo `scripts/check_consistency.sh`, `SELF_IMPROVEMENT_LOG.md` e la CI), leggermente più severo del 3.2/5 originale a parità di sostanza
 - [.github/workflows/check-consistency.yml](./.github/workflows/check-consistency.yml) — `scripts/check_consistency.sh` automatizzato su ogni push/PR verso `main` · `BENCHMARK.md` dimensione 4 (Governance) 8/10→**9/10**
 - [NEXT_SESSION.md](./NEXT_SESSION.md) — handover per la sessione successiva: primo task esplicito (verifica live della skill, non fattibile in questa sessione perché circolare), poi audit del framework su sé stesso, poi backlog con priorità onesta
@@ -52,7 +77,7 @@ Formato basato su [Keep a Changelog](https://keepachangelog.com/). Le versioni s
 - [FAQ.md](./FAQ.md) — Q&A umano-orientate su tier, routing tra file, sessioni concorrenti, delega, verifica, governance del manuale · nessuna checklist duplicata, solo link ai file canonici · scritta a valle delle altre 3 iniziative per riflettere lo stato finale
 
 ### Corretto
-- 11 link rotti pre-esistenti in 4 artefatti `executive/` P2 (`RESPONSIBLE_AI_POLICY`, `VENDOR_SCORECARD`, `M&A_TECH_DD_CHECKLIST`, `HORIZON_BETS`) — path verso una struttura a cartelle mai esistita, dichiarati "risolti" nel self-audit 2026-07-24 ma non lo erano. Verificato con controllo automatico su tutto il repo: **0 link rotti**. Addendum in [SELF_AUDIT_2026-07-24.md](./SELF_AUDIT_2026-07-24.md)
+- 11 link rotti pre-esistenti in 4 artefatti `executive/` P2 (`RESPONSIBLE_AI_POLICY`, `VENDOR_SCORECARD`, `M&A_TECH_DD_CHECKLIST`, `HORIZON_BETS`) — path verso una struttura a cartelle mai esistita, dichiarati "risolti" nel self-audit 2026-07-24 ma non lo erano. Verificato con controllo automatico su tutto il repo: **0 link rotti**. Addendum in [SELF_AUDIT_2026-07-24.md](./HEALTH.md)
 
 ### Modificato
 - `0_META` v1.6 → **v1.7** — riferimento `7_COLLABORATION` in "Perché serve questo livello" e cross-consistency check
@@ -68,7 +93,7 @@ Formato basato su [Keep a Changelog](https://keepachangelog.com/). Le versioni s
 - [6_STRATEGY_FRAMEWORK.md](./6_STRATEGY_FRAMEWORK.md) — 6 aree strategiche · tier STRATEGIC/TACTICAL/OPERATIONAL
 - Cartella [executive/](./executive/README.md) — **13 artefatti** P0/P1/P2
 - [ADR-002.md](./ADR-002.md) — decisione layer strategy
-- [SELF_AUDIT_2026-07-24.md](./SELF_AUDIT_2026-07-24.md) — autovalutazione 9 pilastri + piano miglioramenti
+- [SELF_AUDIT_2026-07-24.md](./HEALTH.md) — autovalutazione 9 pilastri + piano miglioramenti
 
 ### Modificato
 - `0_META` v1.5 → **v1.6** — flusso strategy-first · RACI C-level · review calendar · circuit breaker org

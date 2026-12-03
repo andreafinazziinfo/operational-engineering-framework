@@ -4,7 +4,7 @@ name: Manual consistency check
 # meccanica scritta dopo che il self-audit 2026-07-24 aveva dichiarato "fatto"
 # un fix di link mai applicato. Automatizzarla chiude il gap: non basta che
 # lo script esista, deve girare senza che qualcuno se ne ricordi a mano.
-# Vedi BENCHMARK.md dimensione 4 (Governance) e SELF_IMPROVEMENT_LOG.md #2.
+# Vedi HEALTH.md dimensione 4 (Governance) e SELF_IMPROVEMENT_LOG.md #2.
 
 on:
   push:
