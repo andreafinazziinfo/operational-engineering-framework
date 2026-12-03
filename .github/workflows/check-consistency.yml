@@ -25,10 +25,33 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Run consistency check (links + versions)
+      - name: Run consistency check (links + versions + skill + denylist)
+        env:
+          # Secret del repo, un termine per riga (Settings → Secrets → Actions).
+          # Assente (es. PR da fork) → Check 5 va in SKIP, non fallisce.
+          LEAK_DENYLIST: ${{ secrets.LEAK_DENYLIST }}
         run: |
           chmod +x scripts/check_consistency.sh
           ./scripts/check_consistency.sh
+
+      - name: Run hook tests
+        run: bash scripts/test_hooks.sh
+
+  secret-scan:
+    # Segreti veri (token, chiavi) — complementare al Check 5, che cerca nomi di progetto.
+    # Aggiunto dopo l'audit 2026-12-03. Job separato: un falso positivo qui non blocca i check di coerenza.
+    runs-on: ubuntu-latest
+    if: github.event_name != 'schedule'
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   staleness-check:
     # Circuit breaker per il loop di auto-miglioramento (SELF_IMPROVEMENT_LOG.md #9):
@@ -44,3 +67,5 @@ jobs:
         run: |
           chmod +x scripts/check_consistency.sh
           INCLUDE_STALENESS_CHECK=1 ./scripts/check_consistency.sh
+        env:
+          LEAK_DENYLIST: ${{ secrets.LEAK_DENYLIST }}

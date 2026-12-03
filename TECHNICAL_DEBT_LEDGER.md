@@ -5,7 +5,7 @@ Registro condiviso dei compromessi architetturali e delle scorciatoie prese sott
 
 | ID | Categoria | Descrizione | Impatto | Trigger revisione | Owner | Data |
 |----|-----------|-------------|---------|-------------------|-------|------|
-| TD-001 | Architetturale | `check_consistency.sh` non ha un check meccanico per riferimenti a progetti/fork specifici (regola Pilastro 8, "zero riferimenti a progetti specifici") — violazione trovata solo perché l'owner l'ha chiesto esplicitamente ([SELF_IMPROVEMENT_LOG.md](./SELF_IMPROVEMENT_LOG.md) #12), non da verifica automatica | Medio | Se il pattern si ripresenta una seconda volta (non costruire un check ora solo perché notato una volta, regola anti-over-building) | owner | 2026-09-04 |
+| TD-001 | Architetturale | `check_consistency.sh` non ha un check meccanico per riferimenti a progetti/fork specifici (regola Pilastro 8, "zero riferimenti a progetti specifici") — violazione trovata solo perché l'owner l'ha chiesto esplicitamente ([SELF_IMPROVEMENT_LOG.md](./SELF_IMPROVEMENT_LOG.md) #12), non da verifica automatica | Medio | Se il pattern si ripresenta una seconda volta (non costruire un check ora solo perché notato una volta, regola anti-over-building) — **trigger scattato 2026-11-14** (ADR-014/015), **chiuso 2026-12-03**: Check 5 in `check_consistency.sh` con denylist fuori dal repo (secret CI `LEAK_DENYLIST` o `.leak-denylist` locale gitignored), [SELF_IMPROVEMENT_LOG.md](./SELF_IMPROVEMENT_LOG.md) #16 | owner | 2026-09-04 |
 
 ## Regole
 

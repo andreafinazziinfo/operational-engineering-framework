@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Verifica meccanica del manuale — link relativi rotti + versioni "Compatibile con" disallineate.
+# Verifica meccanica del manuale — link relativi rotti, versioni "Compatibile con" disallineate,
+# copertura skill, staleness del log (opzionale), riferimenti a progetti specifici (denylist).
 #
 # Perché esiste: il self-audit 2026-07-24 aveva dichiarato "✅ Eseguito" un fix di link mai
 # applicato, scoperto 6 settimane dopo per caso (vedi SELF_AUDIT_2026-07-24.md addendum,
@@ -132,7 +133,9 @@ if [ "${INCLUDE_STALENESS_CHECK:-0}" = "1" ]; then
       echo "TROVATO: nessuna data di voce riconosciuta in $LOG_FILE"
       FAIL=1
     else
-      LAST_EPOCH=$(date -d "$LAST_DATE" +%s 2>/dev/null)
+      LAST_EPOCH=$(date -d "$LAST_DATE" +%s 2>/dev/null \
+        || date -j -f %Y-%m-%d "$LAST_DATE" +%s 2>/dev/null \
+        || python3 -c "import sys,datetime;print(int(datetime.datetime.strptime(sys.argv[1],'%Y-%m-%d').timestamp()))" "$LAST_DATE")
       NOW_EPOCH=$(date +%s)
       DAYS_SINCE=$(( (NOW_EPOCH - LAST_EPOCH) / 86400 ))
       if [ "$DAYS_SINCE" -gt "$STALENESS_THRESHOLD_DAYS" ]; then
@@ -147,6 +150,40 @@ if [ "${INCLUDE_STALENESS_CHECK:-0}" = "1" ]; then
   fi
 else
   echo "SKIP — check disattivato di default (attivo solo nel job CI schedulato settimanale)"
+fi
+
+echo ""
+echo "=== 5. Riferimenti a progetti specifici (Pilastro 8, TD-001) ==="
+
+# Chiude TD-001: il Pilastro 8 ("zero riferimenti a progetti specifici") è stato violato due volte
+# (2026-09-04, 9 file; 2026-11-14, ADR-014/015) e rilevato solo a mano. La denylist NON sta nel repo
+# (elencare i nomi da nascondere li pubblicherebbe): arriva da LEAK_DENYLIST (secret CI, un termine
+# per riga) oppure da .leak-denylist locale (gitignored). Match case-insensitive su stringhe fisse.
+DENYLIST_FILE=""
+if [ -n "${LEAK_DENYLIST:-}" ]; then
+  DENYLIST_FILE=$(mktemp)
+  printf '%s\n' "$LEAK_DENYLIST" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -v '^$' > "$DENYLIST_FILE"
+elif [ -f ".leak-denylist" ]; then
+  DENYLIST_FILE=$(mktemp)
+  sed 's/^[[:space:]]*//;s/[[:space:]]*$//' .leak-denylist | grep -v '^#' | grep -v '^$' > "$DENYLIST_FILE"
+fi
+
+if [ -z "$DENYLIST_FILE" ]; then
+  echo "SKIP — nessuna denylist (imposta il secret LEAK_DENYLIST o crea .leak-denylist)"
+elif [ ! -s "$DENYLIST_FILE" ]; then
+  echo "SKIP — denylist vuota"
+  rm -f "$DENYLIST_FILE"
+else
+  LEAKS=$(grep -rniIF -f "$DENYLIST_FILE" --exclude-dir=.git --exclude=.leak-denylist . 2>/dev/null)
+  rm -f "$DENYLIST_FILE"
+  if [ -z "$LEAKS" ]; then
+    echo "OK — nessun termine della denylist trovato"
+  else
+    # Stampa solo file:riga, non il contenuto: in CI il log è pubblico e ripeterebbe il termine.
+    echo "$LEAKS" | cut -d: -f1,2 | sed 's/^/LEAK: /'
+    echo "TROVATI $(echo "$LEAKS" | wc -l | tr -d ' ') riferimenti a termini della denylist"
+    FAIL=1
+  fi
 fi
 
 echo ""
