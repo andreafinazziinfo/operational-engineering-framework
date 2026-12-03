@@ -7,7 +7,7 @@
 **Prerequisito**: Esistono `6_STRATEGY`, `1_DESIGN`, `2_EXECUTION`, `3_OPERATIONS`, `5_BROWNFIELD`, `4_AI_AGENT`, `7_COLLABORATION` (vedi [README.md](./README.md))  
 **Versione**: 1.7  
 **Ultima modifica**: 2026-09-04  
-**Compatibile con**: `6_STRATEGY` v1.0, `1_DESIGN` v3.4, `2_EXECUTION` v2.3, `3_OPERATIONS` v1.1, `5_BROWNFIELD` v1.1, `4_AI_AGENT` v1.7, `7_COLLABORATION` v1.3  
+**Compatibile con**: `6_STRATEGY` v1.0, `1_DESIGN` v3.4, `2_EXECUTION` v2.3, `3_OPERATIONS` v1.1, `5_BROWNFIELD` v1.1, `4_AI_AGENT` v1.8, `7_COLLABORATION` v1.3  
 **Principio guida**: Il manuale stesso è un sistema. Va progettato, eseguito e mantenuto con le sue stesse regole (dogfooding).
 
 ---
