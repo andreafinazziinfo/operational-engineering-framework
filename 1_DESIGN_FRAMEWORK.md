@@ -7,7 +7,7 @@
 **Utilizzo**: Applicabile a qualsiasi piano tecnico, refactor o migrazione infrastrutturale — a prescindere dal dominio  
 **Versione**: 3.4  
 **Ultima modifica**: 2026-09-04  
-**Compatibile con**: `2_EXECUTION` v2.3, `3_OPERATIONS` v1.1, `0_META` v1.7, `4_AI_AGENT` v1.7, `5_BROWNFIELD` v1.1, `7_COLLABORATION` v1.3  
+**Compatibile con**: `2_EXECUTION` v2.3, `3_OPERATIONS` v1.1, `0_META` v1.7, `4_AI_AGENT` v1.8, `5_BROWNFIELD` v1.1, `7_COLLABORATION` v1.3  
 
 ---
 

@@ -7,7 +7,7 @@
 **Prerequisito**: Esistono `0_META`, `4_AI_AGENT` (vedi [README.md](./README.md)) — questo documento governa la relazione **nel tempo**, non sostituisce il protocollo per-task
 **Versione**: 1.3
 **Ultima modifica**: 2026-09-04
-**Compatibile con**: `0_META` v1.7, `1_DESIGN` v3.4, `2_EXECUTION` v2.3, `3_OPERATIONS` v1.1, `4_AI_AGENT` v1.7, `5_BROWNFIELD` v1.1, `6_STRATEGY` v1.0
+**Compatibile con**: `0_META` v1.7, `1_DESIGN` v3.4, `2_EXECUTION` v2.3, `3_OPERATIONS` v1.1, `4_AI_AGENT` v1.8, `5_BROWNFIELD` v1.1, `6_STRATEGY` v1.0
 **Decisione architetturale**: [ADR-003.md](./ADR-003.md)
 
 ---
