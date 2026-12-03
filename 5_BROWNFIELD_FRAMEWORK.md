@@ -7,7 +7,7 @@
 **Prerequisito**: Conoscenza di `1_DESIGN`, `2_EXECUTION`, `3_OPERATIONS` · invocazione via `4_AI_AGENT`  
 **Versione**: 1.1  
 **Ultima modifica**: 2026-09-04  
-**Compatibile con**: `0_META` v1.7, `1_DESIGN` v3.4, `2_EXECUTION` v2.3, `3_OPERATIONS` v1.1, `4_AI_AGENT` v1.7, `7_COLLABORATION` v1.3  
+**Compatibile con**: `0_META` v1.7, `1_DESIGN` v3.4, `2_EXECUTION` v2.3, `3_OPERATIONS` v1.1, `4_AI_AGENT` v1.8, `7_COLLABORATION` v1.3  
 
 ---
 
@@ -43,6 +43,18 @@
 | **ASSESSMENT** | Prima applicazione manuale su codebase esistente | Solo Area A (+ E se già in prod) · **zero merge codice** |
 | **INCREMENTAL** | Baseline completata, change per modulo | Area pertinente (B/C/D) + tier task su ogni intervento |
 | **FULL** | Redesign architetturale del sistema legacy | Area A + `1_DESIGN` completo + `2_EXECUTION` + `3_OPERATIONS` B/C |
+
+Transizioni tra tier di adozione:
+
+```mermaid
+stateDiagram-v2
+    [*] --> ASSESSMENT: Prima analisi
+    ASSESSMENT --> INCREMENTAL: Baseline OK · debt mappato
+    ASSESSMENT --> FULL: Rewrite / refactor major
+    INCREMENTAL --> FULL: Escalation con ADR
+    INCREMENTAL --> [*]: Maturity ≥ 3
+    FULL --> [*]: DoD + ADR completi
+```
 
 ---
 
