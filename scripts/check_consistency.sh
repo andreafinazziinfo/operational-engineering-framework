@@ -199,6 +199,35 @@ else
 fi
 
 echo ""
+echo "=== 6. Scadenza self-audit (solo se INCLUDE_STALENESS_CHECK=1) ==="
+
+# Il self-audit trimestrale 2026-10-24 è stato saltato per 42 giorni senza che nessun check lo
+# notasse (HEALTH.md Parte 2, Self-audit 2026-Q4). Legge la data in 0_META_FRAMEWORK.md e fallisce
+# se è scaduta da più di 14 giorni. Stesso gating del Check 4: gira nel job settimanale (-> ci-alarm).
+if [ "${INCLUDE_STALENESS_CHECK:-0}" = "1" ]; then
+  META_FILE="0_META_FRAMEWORK.md"
+  AUDIT_GRACE_DAYS=14
+  DUE_DATE=$(grep -m1 -E '^\*\*Prossimo self-audit consigliato\*\*: [0-9]{4}-[0-9]{2}-[0-9]{2}' "$META_FILE" 2>/dev/null | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | head -1)
+  if [ -z "$DUE_DATE" ]; then
+    echo "TROVATO: nessuna riga \"Prossimo self-audit consigliato: YYYY-MM-DD\" in $META_FILE"
+    FAIL=1
+  else
+    DUE_EPOCH=$(date -d "$DUE_DATE" +%s 2>/dev/null \
+      || date -j -f %Y-%m-%d "$DUE_DATE" +%s 2>/dev/null \
+      || python3 -c "import sys,datetime;print(int(datetime.datetime.strptime(sys.argv[1],'%Y-%m-%d').timestamp()))" "$DUE_DATE")
+    OVERDUE=$(( ($(date +%s) - DUE_EPOCH) / 86400 ))
+    if [ "$OVERDUE" -gt "$AUDIT_GRACE_DAYS" ]; then
+      echo "STALE: self-audit previsto per il $DUE_DATE, scaduto da $OVERDUE giorni (tolleranza: $AUDIT_GRACE_DAYS)"
+      FAIL=1
+    else
+      echo "OK — prossimo self-audit $DUE_DATE (scarto: $OVERDUE giorni, tolleranza: $AUDIT_GRACE_DAYS)"
+    fi
+  fi
+else
+  echo "SKIP — check disattivato di default (attivo solo nel job CI schedulato settimanale)"
+fi
+
+echo ""
 if [ "$FAIL" -eq 0 ]; then
   if [ -n "$SKIPPED" ]; then
     echo "=== RISULTATO: pulito (${SKIPPED# }) ===" | sed 's/;)/)/'
