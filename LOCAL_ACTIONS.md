@@ -10,14 +10,18 @@
 
 - [x] CI riattivata (era `disabled_inactivity` da novembre); primo run verde su coerenza, staleness e gitleaks
 - [x] gitleaks: storia completa scansionata, nessun segreto
-- [x] Workflow Release, allarme `ci-alarm`, Actions fissate a SHA, `README.en.md` — verificati in CI sul branch
+- [x] Workflow Release, allarme `ci-alarm`, Actions fissate a SHA, `README.en.md` — su `main` (PR #3)
+- [x] Prima release `v1.7.0` creata (2026-12-03)
 
 ---
 
 ## A. Dal telefono (app GitHub o browser)
 
 ### A1. Pulizia branch (2 min)
-- [ ] Dopo il merge della PR verso `main`, cancellare i branch `audit/fase-0-1`, `audit/fase-3-ci` e `fix/ci-to-main`
+- [ ] Cancellare i branch `audit/fase-0-1`, `audit/fase-3-ci` e `fix/ci-to-main`: già verificato che tutto il loro contenuto è su `main`. La sessione cloud non può farlo (il proxy blocca la cancellazione dei branch). Dall'app: repo → Branches → cestino accanto a ciascuno. Se resta anche `dependabot/github_actions/actions/checkout-7.0.1`, cancella anche quello (PR #4 già unita)
+
+### A1b. Unire le 2 PR di Dependabot
+- [x] **Fatto 2026-12-05**, CI verde su `main` dopo il merge. Merge della PR **#4** (`actions/checkout` 4.4.0 → 7.0.1) e della **#5** (`gitleaks-action` 2.3.9 → 3.0.0). Le versioni attuali girano su Node 20, che secondo il README di gitleaks-action GitHub ha rimosso dai runner a settembre 2026. Verificato il 2026-12-04: nessuna modifica incompatibile per questo repo (v3 cambia solo il runtime; v7 blocca solo `pull_request_target`/`workflow_run`, che qui non si usano), CI verde su entrambe
 
 ### A2. Secret per il controllo dei nomi (5 min)
 - [ ] Settings → Secrets and variables → Actions → New repository secret, nome `LEAK_DENYLIST`, valore: un termine per riga (nomi dei tuoi progetti, host, provider, luoghi che non devono finire nel manuale). Senza secret il Check 5 va in SKIP in CI.
@@ -27,7 +31,7 @@
 - [ ] Al primo issue `ci-alarm` reale: verificare che la notifica sia arrivata davvero
 
 ### A4. Prima release (5 min)
-- [ ] Actions → **Release** → Run workflow, `version` = `v1.7.0`. Il workflow riesegue i check e crea tag e release con le note del CHANGELOG. L'app permette di lanciare i workflow ([changelog GitHub](https://github.blog/changelog/2024-07-30-run-workflows-set-as-workflow_dispatch-manually)); se non mostra il campo `version`, usa il browser del telefono in modalità desktop
+- [x] Fatta: `v1.7.0` (2026-12-03). Per le prossime: Actions → **Release** → Run workflow, `version` = la nuova versione (es. `v1.8.0`). Il workflow riesegue i check e crea tag e release con le note del CHANGELOG. L'app permette di lanciare i workflow ([changelog GitHub](https://github.blog/changelog/2024-07-30-run-workflows-set-as-workflow_dispatch-manually)); se non mostra il campo `version`, usa il browser del telefono in modalità desktop
 
 ### A5. Decisione sulla storia pubblica (decisione irreversibile)
 ADR-014 e ADR-015 non sono più nel repo ma restano leggibili nella storia git pubblica.
@@ -75,8 +79,8 @@ git add docs/adr && git commit -m "docs: import ADR-014/015 from the public manu
 - [ ] Su working tree pulito, chiedi `git stash drop` → deve chiedere conferma lo stesso (classe nuova)
 - [ ] Avvia Claude Code da una sottocartella del repo → gli hook devono partire comunque (`$CLAUDE_PROJECT_DIR`; mai verificato su Windows)
 
-### B4. Aggiornare i 2 fork (20 min, dopo A4)
-In ognuno dei due progetti che usano il manuale come submodule:
+### B4. Aggiornare i 2 fork (20 min)
+I nomi dei due progetti non sono scritti nel manuale (Pilastro 8), quindi una sessione cloud non può sapere quali sono. Due strade: dire alla sessione cloud i due nomi, così apre lei una PR per ciascuno, oppure farlo a mano. In ognuno dei due progetti che usano il manuale come submodule:
 
 ```bash
 git -C docs/framework fetch --tags
