@@ -12,6 +12,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 2
 FAIL=0
+SKIPPED=""   # check saltati: la riga RISULTATO li dichiara, "pulito" da solo non basta
 
 echo "=== 1. Link relativi rotti ==="
 # Un solo processo python3 in batch invece di uno per link (~615 link nel repo):
@@ -159,6 +160,9 @@ echo "=== 5. Riferimenti a progetti specifici (Pilastro 8, TD-001) ==="
 # (2026-09-04, 9 file; 2026-11-14, ADR-014/015) e rilevato solo a mano. La denylist NON sta nel repo
 # (elencare i nomi da nascondere li pubblicherebbe): arriva da LEAK_DENYLIST (secret CI, un termine
 # per riga) oppure da .leak-denylist locale (gitignored). Match case-insensitive su stringhe fisse.
+# Se la denylist manca: in locale e nelle pull_request il check è SKIP (dichiarato nella riga
+# RISULTATO); in CI su push a main (GITHUB_ACTIONS=true, GITHUB_REF=refs/heads/main, evento diverso
+# da pull_request) è FAIL, perché un check di sicurezza che passa in silenzio non protegge.
 DENYLIST_FILE=""
 if [ -n "${LEAK_DENYLIST:-}" ]; then
   DENYLIST_FILE=$(mktemp)
@@ -169,9 +173,17 @@ elif [ -f ".leak-denylist" ]; then
 fi
 
 if [ -z "$DENYLIST_FILE" ]; then
-  echo "SKIP — nessuna denylist (imposta il secret LEAK_DENYLIST o crea .leak-denylist)"
+  if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ "${GITHUB_REF:-}" = "refs/heads/main" ] \
+     && [ "${GITHUB_EVENT_NAME:-}" != "pull_request" ]; then
+    echo "FAIL — secret LEAK_DENYLIST mancante: Check 5 non attivo (vedi LOCAL_ACTIONS.md A2)"
+    FAIL=1
+  else
+    echo "SKIP — nessuna denylist (imposta il secret LEAK_DENYLIST o crea .leak-denylist)"
+    SKIPPED="$SKIPPED Check 5 SKIP: nessuna denylist;"
+  fi
 elif [ ! -s "$DENYLIST_FILE" ]; then
   echo "SKIP — denylist vuota"
+  SKIPPED="$SKIPPED Check 5 SKIP: denylist vuota;"
   rm -f "$DENYLIST_FILE"
 else
   LEAKS=$(grep -rniIF -f "$DENYLIST_FILE" --exclude-dir=.git --exclude=.leak-denylist . 2>/dev/null)
@@ -188,7 +200,11 @@ fi
 
 echo ""
 if [ "$FAIL" -eq 0 ]; then
-  echo "=== RISULTATO: pulito ==="
+  if [ -n "$SKIPPED" ]; then
+    echo "=== RISULTATO: pulito (${SKIPPED# }) ===" | sed 's/;)/)/'
+  else
+    echo "=== RISULTATO: pulito ==="
+  fi
 else
   echo "=== RISULTATO: problemi trovati — vedi sopra ==="
 fi
