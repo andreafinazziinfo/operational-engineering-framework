@@ -99,4 +99,4 @@ DISCOVERY_CHECKLIST (GO con riferimento portfolio/roadmap)
 - [ ] FinOps alert configurati (80% / 95% budget)
 - [ ] P1 pianificati con scadenza entro 90 giorni se team > 5
 
-**Prossima review indice**: 2026-10-24
+**Prossima review indice**: 2027-03-05
