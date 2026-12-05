@@ -25,7 +25,7 @@ GO greenfield → `1_DESIGN` · GO brownfield → `5_BROWNFIELD` ASSESSMENT
 
 ## Flusso minimo
 
-> Task **LIGHT** (< 2 h, reversibile, non critico)? Basta **[QUICK_LIGHT.md](./QUICK_LIGHT.md)** — una pagina, senza caricare altro.
+> Task **LIGHT** (< 2 h, reversibile, non critico)? Basta **[QUICK_LIGHT.md](./QUICK_LIGHT.md)** — una pagina, senza caricare altro. Il Passo -3 (7_COLLABORATION a inizio sessione) vale comunque, anche se il primo task è LIGHT.
 
 1. Classifica codebase + tier (`4_AI_AGENT` A)
 2. Dichiara intent (C) · carica solo file pertinenti (B)

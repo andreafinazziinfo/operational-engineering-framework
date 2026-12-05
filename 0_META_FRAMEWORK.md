@@ -142,7 +142,7 @@ Allineata a `4_AI_AGENT` Sezione A. Vale per umani e agenti.
 
 | Tier | Criteri | Framework |
 |------|---------|-----------|
-| **LIGHT** | < 2h stimate, nessun tocco a security / denaro reale / dati produzione | `2_EXECUTION` Fase B + D |
+| **LIGHT** | Definizione canonica: [4_AI_AGENT sez. A](./4_AI_AGENT_FRAMEWORK.md) (non ridefinita qui) | `2_EXECUTION` Fase B + D |
 | **STANDARD** | > 2h **oppure** modulo persistente non critico | `1_DESIGN` Pilastri 1–2 + `2_EXECUTION` completo |
 | **CRITICO** | Security, capitale reale, dati produzione, infrastruttura condivisa | `1_DESIGN` (9 pilastri) + `2_EXECUTION` + `3_OPERATIONS` Area B + C |
 
