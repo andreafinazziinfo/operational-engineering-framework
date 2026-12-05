@@ -30,6 +30,10 @@ Manuale: [README.md](../../../README.md)
 | Pre-design go/no-go (idea vaga, zero codice) | [DISCOVERY_CHECKLIST.md](../../../DISCOVERY_CHECKLIST.md) |
 | Definition of Done per tier | [DEFINITION_OF_DONE.md](../../../DEFINITION_OF_DONE.md) |
 | Come collegare questo manuale a un progetto (submodule, skill, hooks) | [ADOPTION_GUIDE.md](../../../ADOPTION_GUIDE.md) |
+| Task LIGHT (una pagina; a inizio sessione resta comunque 7_COLLABORATION) | [QUICK_LIGHT.md](../../../QUICK_LIGHT.md) |
+| Tier CRITICO: threat model | [security/THREAT_MODEL_TEMPLATE.md](../../../security/THREAT_MODEL_TEMPLATE.md) |
+| Tier CRITICO che tocca prod: backup e disaster recovery | [DR_BACKUP_PLAN.md](../../../DR_BACKUP_PLAN.md) |
+| Tier CRITICO con AI in path critico | [executive/RESPONSIBLE_AI_POLICY.md](../../../executive/RESPONSIBLE_AI_POLICY.md) |
 
 **Nota versioni**: non hardcodare mai un numero di versione qui — leggi l'header del file target. Causa diretta di staleness osservata nella versione precedente di questa skill (vedi `ADR-004`); coerente con il Recency Check di `7_COLLABORATION` Area D.
 
@@ -54,9 +58,11 @@ Manuale: [README.md](../../../README.md)
    → dichiara intent (4_AI_AGENT Sez. C)
 
 2. LOAD solo i file pertinenti al tier (4_AI_AGENT Sez. B):
-   LIGHT     → 2_EXECUTION Fase B + D
+   LIGHT     → QUICK_LIGHT.md (2_EXECUTION Fase B + D)
    STANDARD  → 1_DESIGN Pilastri 1-2 + 2_EXECUTION completo
    CRITICO   → 1_DESIGN completo (9 pilastri) + 2_EXECUTION + 3_OPERATIONS Area B + C
+               + THREAT_MODEL_TEMPLATE + DEFINITION_OF_DONE CRITICO (sempre)
+               + DR_BACKUP_PLAN se tocca prod · RESPONSIBLE_AI_POLICY se AI in path critico
    BROWNFIELD prima volta → 5_BROWNFIELD Area A, zero merge
 
 3. Per ogni pilastro applicabile → rispondi alla checklist (incluse soglie quantitative)
