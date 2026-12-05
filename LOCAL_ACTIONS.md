@@ -24,7 +24,7 @@
 - [x] **Fatto 2026-12-05**, CI verde su `main` dopo il merge. Merge della PR **#4** (`actions/checkout` 4.4.0 → 7.0.1) e della **#5** (`gitleaks-action` 2.3.9 → 3.0.0). Le versioni attuali girano su Node 20, che secondo il README di gitleaks-action GitHub ha rimosso dai runner a settembre 2026. Verificato il 2026-12-04: nessuna modifica incompatibile per questo repo (v3 cambia solo il runtime; v7 blocca solo `pull_request_target`/`workflow_run`, che qui non si usano), CI verde su entrambe
 
 ### A2. Secret per il controllo dei nomi (5 min)
-- [ ] Settings → Secrets and variables → Actions → New repository secret, nome `LEAK_DENYLIST`, valore: un termine per riga (nomi dei tuoi progetti, host, provider, luoghi che non devono finire nel manuale). Senza secret il Check 5 va in SKIP in CI.
+- [ ] Settings → Secrets and variables → Actions → New repository secret, nome `LEAK_DENYLIST`, valore: un termine per riga (nomi dei tuoi progetti, host, provider, luoghi che non devono finire nel manuale). Senza secret il Check 5 fa **fallire la CI di `main`** (dal 2026-12-05; nelle pull_request resta SKIP, dichiarato nella riga RISULTATO).
 
 ### A3. Notifiche (3 min)
 - [ ] Nell'app GitHub: Settings → Notifications → attive le push per **Assigned** (l'allarme `ci-alarm` arriva come issue assegnato a te, [doc](https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications))
