@@ -45,6 +45,7 @@ I sei framework operativi + il layer strategico coprono il ciclo **visione → p
   - [x] Le versioni sono coerenti tra loro? → Campo `Compatibile con` in ogni header
   - [x] I nomi file corrispondono agli alias? → `N_ALIAS_FRAMEWORK.md` (vedi README)
   - [ ] Le versioni vengono incrementate ad ogni modifica sostanziale? → **Processo attivo**
+  - [x] Come si numera il tag di release del set? → il tag `vX.Y.Z` segue la versione di `0_META`; ogni release incrementa almeno la patch; `v1.7.0` (2026-12-03) è il primo
 
 ---
 
@@ -74,9 +75,9 @@ I sei framework operativi + il layer strategico coprono il ciclo **visione → p
 
 **Obiettivo**: Applicare i 9 Pilastri di `1_DESIGN` al manuale stesso, come se fosse un sistema software.
 
-**Prossimo self-audit consigliato**: 2026-10-24 (trimestrale) o dopo incidente P1.
+**Prossimo self-audit consigliato**: 2027-03-05 (trimestrale) o dopo incidente P1.
 
-- **Checklist (stato audit 2026-07-24)**:
+- **Checklist (stato ultimo audit: 2026-12-05, revisore esterno, HEALTH.md Parte 2)**:
   - [x] **Pre-Mortem**: obsolescenza non rilevata → trigger trimestrale + post-incidente definito
   - [x] **ADR**: perché 9/6/5 pilastri? → **[ADR-000.md](./ADR-000.md)**
   - [x] **Blast Radius**: errore in `1_DESIGN` non invalida silenziosamente `2_EXECUTION` → alias = nomi file in README
@@ -141,7 +142,7 @@ Allineata a `4_AI_AGENT` Sezione A. Vale per umani e agenti.
 
 | Tier | Criteri | Framework |
 |------|---------|-----------|
-| **LIGHT** | < 2h stimate, nessun tocco a security / denaro reale / dati produzione | `2_EXECUTION` Fase B + D |
+| **LIGHT** | Definizione canonica: [4_AI_AGENT sez. A](./4_AI_AGENT_FRAMEWORK.md) (non ridefinita qui) | `2_EXECUTION` Fase B + D |
 | **STANDARD** | > 2h **oppure** modulo persistente non critico | `1_DESIGN` Pilastri 1–2 + `2_EXECUTION` completo |
 | **CRITICO** | Security, capitale reale, dati produzione, infrastruttura condivisa | `1_DESIGN` (9 pilastri) + `2_EXECUTION` + `3_OPERATIONS` Area B + C |
 
@@ -210,7 +211,7 @@ Prima di ogni release del manuale, verificare:
 | Maturity org | Annuale (+ trimestrale light) | CTO | [FRAMEWORK_MATURITY.md](./FRAMEWORK_MATURITY.md) sezione org |
 | Compliance | Semestrale | DPO / Security | [executive/COMPLIANCE_PROGRAM.md](./executive/COMPLIANCE_PROGRAM.md) |
 
-**Prossima review consigliata**: 2026-10-24
+**Prossima review consigliata**: 2027-03-05
 
 ## 📊 FRAMEWORK MATURITY (progetto)
 

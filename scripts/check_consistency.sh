@@ -12,6 +12,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 2
 FAIL=0
+SKIPPED=""   # check saltati: la riga RISULTATO li dichiara, "pulito" da solo non basta
 
 echo "=== 1. Link relativi rotti ==="
 # Un solo processo python3 in batch invece di uno per link (~615 link nel repo):
@@ -97,7 +98,7 @@ SKILL_FILE=".claude/skills/operational-engineering-framework/SKILL.md"
 # Artefatti trasversali che la skill deve conoscere per pianificare/eseguire un task.
 # Non ogni file .md del repo (CHANGELOG, LICENSE, ADR storiche non servono qui) — solo
 # quelli che uno svolgimento reale di un task dovrebbe usare o aggiornare.
-EXPECTED_ARTIFACTS="SPEC_TEMPLATE.md POST_MORTEM_TEMPLATE.md HEALTH.md SELF_IMPROVEMENT_LOG.md NEXT_SESSION.md TECHNICAL_DEBT_LEDGER.md DEFINITION_OF_DONE.md DISCOVERY_CHECKLIST.md FAQ.md ADOPTION_GUIDE.md"
+EXPECTED_ARTIFACTS="SPEC_TEMPLATE.md POST_MORTEM_TEMPLATE.md HEALTH.md SELF_IMPROVEMENT_LOG.md NEXT_SESSION.md TECHNICAL_DEBT_LEDGER.md DEFINITION_OF_DONE.md DISCOVERY_CHECKLIST.md FAQ.md ADOPTION_GUIDE.md QUICK_LIGHT.md THREAT_MODEL_TEMPLATE.md DR_BACKUP_PLAN.md RESPONSIBLE_AI_POLICY.md"
 
 MISSING_FROM_SKILL=0
 if [ -f "$SKILL_FILE" ]; then
@@ -159,6 +160,9 @@ echo "=== 5. Riferimenti a progetti specifici (Pilastro 8, TD-001) ==="
 # (2026-09-04, 9 file; 2026-11-14, ADR-014/015) e rilevato solo a mano. La denylist NON sta nel repo
 # (elencare i nomi da nascondere li pubblicherebbe): arriva da LEAK_DENYLIST (secret CI, un termine
 # per riga) oppure da .leak-denylist locale (gitignored). Match case-insensitive su stringhe fisse.
+# Se la denylist manca: in locale e nelle pull_request il check è SKIP (dichiarato nella riga
+# RISULTATO); in CI su push a main (GITHUB_ACTIONS=true, GITHUB_REF=refs/heads/main, evento diverso
+# da pull_request) è FAIL, perché un check di sicurezza che passa in silenzio non protegge.
 DENYLIST_FILE=""
 if [ -n "${LEAK_DENYLIST:-}" ]; then
   DENYLIST_FILE=$(mktemp)
@@ -169,9 +173,17 @@ elif [ -f ".leak-denylist" ]; then
 fi
 
 if [ -z "$DENYLIST_FILE" ]; then
-  echo "SKIP — nessuna denylist (imposta il secret LEAK_DENYLIST o crea .leak-denylist)"
+  if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ "${GITHUB_REF:-}" = "refs/heads/main" ] \
+     && [ "${GITHUB_EVENT_NAME:-}" != "pull_request" ]; then
+    echo "FAIL — secret LEAK_DENYLIST mancante: Check 5 non attivo (vedi LOCAL_ACTIONS.md A2)"
+    FAIL=1
+  else
+    echo "SKIP — nessuna denylist (imposta il secret LEAK_DENYLIST o crea .leak-denylist)"
+    SKIPPED="$SKIPPED Check 5 SKIP: nessuna denylist;"
+  fi
 elif [ ! -s "$DENYLIST_FILE" ]; then
   echo "SKIP — denylist vuota"
+  SKIPPED="$SKIPPED Check 5 SKIP: denylist vuota;"
   rm -f "$DENYLIST_FILE"
 else
   LEAKS=$(grep -rniIF -f "$DENYLIST_FILE" --exclude-dir=.git --exclude=.leak-denylist . 2>/dev/null)
@@ -187,8 +199,41 @@ else
 fi
 
 echo ""
+echo "=== 6. Scadenza self-audit (solo se INCLUDE_STALENESS_CHECK=1) ==="
+
+# Il self-audit trimestrale 2026-10-24 è stato saltato per 42 giorni senza che nessun check lo
+# notasse (HEALTH.md Parte 2, Self-audit 2026-Q4). Legge la data in 0_META_FRAMEWORK.md e fallisce
+# se è scaduta da più di 14 giorni. Stesso gating del Check 4: gira nel job settimanale (-> ci-alarm).
+if [ "${INCLUDE_STALENESS_CHECK:-0}" = "1" ]; then
+  META_FILE="0_META_FRAMEWORK.md"
+  AUDIT_GRACE_DAYS=14
+  DUE_DATE=$(grep -m1 -E '^\*\*Prossimo self-audit consigliato\*\*: [0-9]{4}-[0-9]{2}-[0-9]{2}' "$META_FILE" 2>/dev/null | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | head -1)
+  if [ -z "$DUE_DATE" ]; then
+    echo "TROVATO: nessuna riga \"Prossimo self-audit consigliato: YYYY-MM-DD\" in $META_FILE"
+    FAIL=1
+  else
+    DUE_EPOCH=$(date -d "$DUE_DATE" +%s 2>/dev/null \
+      || date -j -f %Y-%m-%d "$DUE_DATE" +%s 2>/dev/null \
+      || python3 -c "import sys,datetime;print(int(datetime.datetime.strptime(sys.argv[1],'%Y-%m-%d').timestamp()))" "$DUE_DATE")
+    OVERDUE=$(( ($(date +%s) - DUE_EPOCH) / 86400 ))
+    if [ "$OVERDUE" -gt "$AUDIT_GRACE_DAYS" ]; then
+      echo "STALE: self-audit previsto per il $DUE_DATE, scaduto da $OVERDUE giorni (tolleranza: $AUDIT_GRACE_DAYS)"
+      FAIL=1
+    else
+      echo "OK — prossimo self-audit $DUE_DATE (scarto: $OVERDUE giorni, tolleranza: $AUDIT_GRACE_DAYS)"
+    fi
+  fi
+else
+  echo "SKIP — check disattivato di default (attivo solo nel job CI schedulato settimanale)"
+fi
+
+echo ""
 if [ "$FAIL" -eq 0 ]; then
-  echo "=== RISULTATO: pulito ==="
+  if [ -n "$SKIPPED" ]; then
+    echo "=== RISULTATO: pulito (${SKIPPED# }) ===" | sed 's/;)/)/'
+  else
+    echo "=== RISULTATO: pulito ==="
+  fi
 else
   echo "=== RISULTATO: problemi trovati — vedi sopra ==="
 fi

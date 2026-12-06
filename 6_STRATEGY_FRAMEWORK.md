@@ -193,7 +193,7 @@ DISCOVERY_CHECKLIST ──► GO / NO-GO / PIVOT
 | FinOps | Continuo (alert) · review mensile | [FINOPS_BUDGET](./executive/FINOPS_BUDGET.md) |
 | Compliance | Semestrale | [COMPLIANCE_PROGRAM](./executive/COMPLIANCE_PROGRAM.md) |
 
-**Prossima review strategy consigliata**: 2026-10-24 (allineata a [0_META](./0_META_FRAMEWORK.md) self-audit)
+**Prossima review strategy consigliata**: 2027-03-05 (allineata a [0_META](./0_META_FRAMEWORK.md) self-audit)
 
 ---
 

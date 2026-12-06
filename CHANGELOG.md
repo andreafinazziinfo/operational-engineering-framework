@@ -2,6 +2,20 @@
 
 Formato basato su [Keep a Changelog](https://keepachangelog.com/). Le versioni seguono ogni singolo documento; questo file traccia le modifiche al **set completo**.
 
+## [2026-12-05] — Self-audit 2026-Q4: check che non passano in silenzio, voto ufficiale 5.7/10
+
+### Cambiato
+- `scripts/check_consistency.sh` Check 5: in CI su `main` (evento diverso da `pull_request`) senza denylist ora **fallisce**; negli altri casi resta SKIP e la riga RISULTATO lo dichiara
+- Skill canonica: riga CRITICO allineata ad `AGENTS.md` (threat model, DR, DoD CRITICO, policy AI), cita `QUICK_LIGHT.md`; Check 3 esteso
+- LIGHT: definizione canonica solo in `4_AI_AGENT` sez. A; `0_META`, `QUICK_LIGHT.md`, `AGENTS.md` la citano
+- [HEALTH.md](./HEALTH.md): composito ufficiale **6.7 → 5.7/10** (51/90, revisore esterno; il 6.7 era autovalutato), voti per dimensione aggiornati, sezione Self-audit 2026-Q4 in Parte 2
+- Date di prossima review/self-audit: 2027-03-05 (`0_META`, `6_STRATEGY`, `executive/README.md`)
+- `0_META`: il tag di release segue la versione di `0_META`; `v1.7.0` è il primo
+
+### Aggiunto
+- `scripts/check_consistency.sh` Check 6 — fallisce se il self-audit previsto in `0_META` è scaduto da più di 14 giorni (solo con `INCLUDE_STALENESS_CHECK=1`)
+- [TECHNICAL_DEBT_LEDGER.md](./TECHNICAL_DEBT_LEDGER.md) TD-002..005; voce #17 in [SELF_IMPROVEMENT_LOG.md](./SELF_IMPROVEMENT_LOG.md)
+
 ## [2026-12-03] — Audit esterno: rimozione dati privati, check anti-leak, dimagrimento
 
 ### Rimosso

@@ -1,13 +1,13 @@
 # HEALTH — Stato di Salute del Manuale
 
 **Artefatto**: trasversale (non un framework numerato) · **Owner**: owner manuale
-**Ultima revisione**: 2026-12-03 (benchmark, quarta revisione — audit esterno) · self-audit completo 2026-07-24 + addenda 2026-09-04 · **Prossima revisione**: trimestrale (`0_META` Area C)
+**Ultima revisione**: 2026-12-05 (quinta revisione — self-audit 2026-Q4, revisore esterno) · self-audit precedente 2026-07-24 + addenda 2026-09-04 · **Prossima revisione**: trimestrale (`0_META` Area C)
 
 Unisce due misure **diverse per design** (ex file separati di benchmark esterno e self-audit, unificati per ridurre la sovrapposizione tra file meta):
 
 | Parte | Domanda | Limite |
 |-------|---------|--------|
-| **1. Confronto esterno** | Il manuale regge il confronto con framework esterni reali (verificati online, non a memoria)? | Voto 0–10, onesto: composito **7.1/10** |
+| **1. Confronto esterno** | Il manuale regge il confronto con framework esterni reali (verificati online, non a memoria)? | Voto 0–10, onesto: composito **5.7/10** (51/90, revisore esterno 2026-12-05; il 6.7 precedente era autovalutato) |
 | **2. Self-audit interno** | Il manuale rispetta **le proprie regole** (9 pilastri applicati a sé stesso)? | Autoreferenziale per costruzione: un 5/5 dice solo che è coerente con sé stesso |
 
 La separazione evita il pattern che [7_COLLABORATION](./7_COLLABORATION_FRAMEWORK.md) Area D chiama Goodhart's Law: ottimizzare il proxy (il proprio checklist) invece dell'obiettivo (essere davvero un buon framework). Distinto da [FRAMEWORK_MATURITY.md](./FRAMEWORK_MATURITY.md), che misura l'**adozione di un progetto** sul manuale (scala 0–5).
@@ -31,31 +31,31 @@ Scala passata da 0–5 a 0–10 il 2026-09-04 su richiesta owner: non è un ×2,
 
 | # | Dimensione | Voto | Nota |
 |---|---|:---:|---|
-| 1 | Copertura ciclo di vita (strategy→ops→brownfield) | 9/10 | Più completo di AWS Well-Architected su questo asse; sustainability e test strategy restano gap minori dichiarati |
-| 2 | Verificabilità (checklist + soglie quantitative) | 9/10 | Punto di forza reale vs prosa AWS/Google; ma le soglie sono verificate a mano (self-report), non da enforcement automatico |
-| 3 | Protocollo esecuzione agente AI (intent/trace/escalation) | **9/10** | Gap "nessun enforcement deterministico" **chiuso** da [ADR-005](./ADR-005.md): 3 Hooks Claude Code, 2 verificati dal vivo (blocco git distruttivo, check post-edit), 1 solo via pipe-test. Non 10: un solo agente generalista, nessun ruolo specializzato (BMAD) |
-| 4 | Governance del manuale stesso | **6/10** | **2026-12-03, da 9**: la violazione si è ripetuta (ADR-014/015, infrastruttura privata pubblicata il 2026-11-14, fuori da CHANGELOG/README), rilevata da un audit esterno e non dal manuale — [SELF_IMPROVEMENT_LOG.md](./SELF_IMPROVEMENT_LOG.md) #16. Ora c'è un check automatico (Check 5, TD-001 chiuso): risale solo dopo che avrà intercettato davvero un caso. Prima: L'audit dogfooding ha trovato la violazione della regola Pilastro 8 ("zero riferimenti a progetti specifici") in 9 file, per un tempo indefinito, rilevata solo perché l'owner l'ha chiesto — non da `check_consistency.sh` ([TD-001](./TECHNICAL_DEBT_LEDGER.md)). La governance corregge quando qualcuno guarda, non ancora da sola |
-| 5 | Igiene collaborazione/sessione multi-agente | **8/10** | Prima evidenza multi-sessione: 2 sessioni delegate in parallelo su repo diversi → 2 incidenti concreti (Area B comando mutante su working tree condivisa; Area D trust boundary, un falso allarme corretto). Non 9–10: incidenti della sessione coordinatrice, non un team reale |
+| 1 | Copertura ciclo di vita (strategy→ops→brownfield) | 8/10 | **2026-12-05, da 9**: 25% di `executive/` sono template mai esercitati da un'organizzazione; vedi Parte 2. Prima: Più completo di AWS Well-Architected su questo asse; sustainability e test strategy restano gap minori dichiarati |
+| 2 | Verificabilità (checklist + soglie quantitative) | 7/10 | **2026-12-05, da 9**: enforcement meccanico solo su link, versioni, copertura skill, staleness, denylist; Check 5 non attivo senza secret; vedi Parte 2. Prima: Punto di forza reale vs prosa AWS/Google; ma le soglie sono verificate a mano (self-report), non da enforcement automatico |
+| 3 | Protocollo esecuzione agente AI (intent/trace/escalation) | **7/10** | **2026-12-05, da 9**: hook verificati solo via pipe-test, non in sessione reale; LIGHT definito in 3 modi e skill divergente su CRITICO (corretti); vedi Parte 2. Prima: Gap "nessun enforcement deterministico" **chiuso** da [ADR-005](./ADR-005.md): 3 Hooks Claude Code, 2 verificati dal vivo (blocco git distruttivo, check post-edit), 1 solo via pipe-test. Non 10: un solo agente generalista, nessun ruolo specializzato (BMAD) |
+| 4 | Governance del manuale stesso | **5/10** | **2026-12-05, da 6**: self-audit di ottobre saltato 42 giorni senza allarme, storia git non bonificata; vedi Parte 2. Prima: **2026-12-03, da 9**: la violazione si è ripetuta (ADR-014/015, infrastruttura privata pubblicata il 2026-11-14, fuori da CHANGELOG/README), rilevata da un audit esterno e non dal manuale — [SELF_IMPROVEMENT_LOG.md](./SELF_IMPROVEMENT_LOG.md) #16. Ora c'è un check automatico (Check 5, TD-001 chiuso): risale solo dopo che avrà intercettato davvero un caso. Prima: L'audit dogfooding ha trovato la violazione della regola Pilastro 8 ("zero riferimenti a progetti specifici") in 9 file, per un tempo indefinito, rilevata solo perché l'owner l'ha chiesto — non da `check_consistency.sh` ([TD-001](./TECHNICAL_DEBT_LEDGER.md)). La governance corregge quando qualcuno guarda, non ancora da sola |
+| 5 | Igiene collaborazione/sessione multi-agente | **7/10** | **2026-12-05, da 8**: provata solo con owner + agente, dogfooding imperfetto; vedi Parte 2. Prima: Prima evidenza multi-sessione: 2 sessioni delegate in parallelo su repo diversi → 2 incidenti concreti (Area B comando mutante su working tree condivisa; Area D trust boundary, un falso allarme corretto). Non 9–10: incidenti della sessione coordinatrice, non un team reale |
 | 6 | Generazione artefatti implementabili (PRD/spec/stories) | 5/10 | Prima prova d'uso: [HOOKS_ENFORCEMENT_PLAN.md](./HOOKS_ENFORCEMENT_PLAN.md) ha compilato 4 unità in formato [SPEC_TEMPLATE.md](./SPEC_TEMPLATE.md), eseguite fino a Done. 1 di ≥ 3 occasioni richieste |
 | 7 | Validazione esterna / adozione reale | 2/10 | Nessuna adozione fuori dall'owner (a parte il segnale debole dei 2 fork) |
-| 8 | Allineamento a semplicità raccomandata (Anthropic) | 7/10 | Gli Hooks seguono il pattern raccomandato (regole imposte → Hooks, non più logica nella Skill); la superficie di file però è cresciuta — 7 per la direzione, non per la quantità |
-| 9 | Loop di verifica efficacia (previene problemi reali o è overhead?) | **5/10** | **2026-12-03, da 6**: log fermo 90 giorni, allarme `staleness-check` rosso senza che nessuno agisse, self-audit di ottobre saltato. Il circuit breaker scatta ma non raggiunge nessuno. Prima: [ADR-006](./ADR-006.md) non solo deciso ma **eseguito e mergiato su 2 progetti reali**, con 4 incidenti trovati e corretti in esecuzione (#11–#14 in [SELF_IMPROVEMENT_LOG.md](./SELF_IMPROVEMENT_LOG.md)). Non oltre 6: un solo giorno di osservazione, nessun trend |
+| 8 | Allineamento a semplicità raccomandata (Anthropic) | 6/10 | **2026-12-05, da 7**: ~17% dei .md è meta-documentazione sul manuale; vedi Parte 2. Prima: Gli Hooks seguono il pattern raccomandato (regole imposte → Hooks, non più logica nella Skill); la superficie di file però è cresciuta — 7 per la direzione, non per la quantità |
+| 9 | Loop di verifica efficacia (previene problemi reali o è overhead?) | **4/10** | **2026-12-05, da 5**: 15 voci su 16 nella stessa data, allarme staleness spento dal rimedio (Goodhart); vedi Parte 2. Prima: **2026-12-03, da 6**: log fermo 90 giorni, allarme `staleness-check` rosso senza che nessuno agisse, self-audit di ottobre saltato. Il circuit breaker scatta ma non raggiunge nessuno. Prima: [ADR-006](./ADR-006.md) non solo deciso ma **eseguito e mergiato su 2 progetti reali**, con 4 incidenti trovati e corretti in esecuzione (#11–#14 in [SELF_IMPROVEMENT_LOG.md](./SELF_IMPROVEMENT_LOG.md)). Non oltre 6: un solo giorno di osservazione, nessun trend |
 
-**Voto composito**: **6.7/10** (60/90, quarta revisione 2026-12-03: dimensioni 4 e 9 riviste al ribasso dopo un audit esterno, vedi sopra). Storico: 6.3 → 6.9 → 7.1 (2026-09-04). Salito grazie a ADR-006 eseguito su 2 fork reali (dimensioni 5 e 9, evidenza multi-repo), non per giudizio più permissivo sulle altre.
+**Voto composito ufficiale**: **5.7/10** (51/90), del revisore esterno del 2026-12-05 (scarto -1.0 dall'autovalutazione; vedi Parte 2). Il 6.7 precedente (60/90, 2026-12-03) era autovalutato. Storico: 6.3 → 6.9 → 7.1 (2026-09-04) → 6.7 → 5.7. Salito grazie a ADR-006 eseguito su 2 fork reali (dimensioni 5 e 9, evidenza multi-repo), non per giudizio più permissivo sulle altre.
 
 ### Come alzare ogni dimensione
 
 | # | Dimensione (voto) | Cosa la alzerebbe |
 |---|---|---|
-| 1 | Copertura ciclo di vita (9) | Pilastro sustainability + test strategy dedicata (gap minori, mai prioritizzati) |
-| 2 | Verificabilità (9) | Enforcement automatico delle soglie, non solo checklist manuale |
-| 3 | Protocollo agente AI (9) | Verificare gli Hooks su altri 2–3 task reali (oggi 2 su 3 verificati dal vivo) |
-| 4 | Governance (6) | Check 5 e CI attivi da 2026-12-03: risale quando intercettano un caso reale prima del merge, e ogni modifica passa da CHANGELOG + tag di release |
-| 5 | Igiene collaborazione (8) | Un caso con più persone reali — non manifatturabile in sessione |
+| 1 | Copertura ciclo di vita (8) | Pilastro sustainability + test strategy dedicata (gap minori, mai prioritizzati) |
+| 2 | Verificabilità (7) | Enforcement automatico delle soglie, non solo checklist manuale |
+| 3 | Protocollo agente AI (7) | Verificare gli Hooks su altri 2–3 task reali (oggi 2 su 3 verificati dal vivo) |
+| 4 | Governance (5) | Check 5 e CI attivi da 2026-12-03: risale quando intercettano un caso reale prima del merge, e ogni modifica passa da CHANGELOG + tag di release |
+| 5 | Igiene collaborazione (7) | Un caso con più persone reali — non manifatturabile in sessione |
 | 6 | Artefatti implementabili (5) | `SPEC_TEMPLATE.md` usato in altre 2+ occasioni reali indipendenti (oggi 1 di 3) |
 | 7 | Validazione esterna (2) | Non manifatturabile — richiede adozione reale fuori dall'owner |
-| 8 | Semplicità (7) | Osservare se l'uso sui fork consumer rivela file ridondanti da tagliare |
-| 9 | Loop di verifica (5) | Log alimentato da sessioni reali e allarme staleness che raggiunge l'owner (notifica attiva), mai più `disabled_inactivity`. L'allarme ora apre un issue `ci-alarm`; il voto sale solo dopo un caso reale |
+| 8 | Semplicità (6) | Osservare se l'uso sui fork consumer rivela file ridondanti da tagliare |
+| 9 | Loop di verifica (4) | Log alimentato da sessioni reali e allarme staleness che raggiunge l'owner (notifica attiva), mai più `disabled_inactivity`. L'allarme ora apre un issue `ci-alarm`; il voto sale solo dopo un caso reale |
 
 Le leve ancora costruibili (righe 3, 6, 9) non richiedono di costruire altro — Hooks e `SPEC_TEMPLATE.md` esistono — ma **uso ripetuto reale**: il framework è al punto in cui editare in isolamento rende meno che usarlo sui progetti consumer. La riga 7 è l'unica non manifatturabile dall'owner da solo.
 
@@ -76,6 +76,30 @@ Le leve ancora costruibili (righe 3, 6, 9) non richiedono di costruire altro —
 ---
 
 ## Parte 2 — Self-audit interno
+
+### Self-audit 2026-Q4 (2026-12-05, revisore esterno)
+
+**Esito**: composito 5.7/10 (51/90) contro 6.7 autovalutato (scarto -1.0, Goodhart). Impianto coerente (tutti i check verdi) ma meno "enforced" di quanto dichiarato; non adatto a CRITICO senza supervisione umana attenta. Scadenza originale 2026-10-24 mancata di 42 giorni, senza allarme.
+
+| # | Problema | Gravità | Stato |
+|---|---|---|---|
+| 1 | Check 5 passava "pulito" in SKIP in CI | Alta | Corretto in questa PR (FAIL su main senza denylist); il secret resta da creare: TD-004, LOCAL_ACTIONS A2 |
+| 2 | Nome di progetto privato nella storia git pubblica | Alta | Aperto: LOCAL_ACTIONS A5 |
+| 3 | Self-audit saltato senza segnale | Alta | Corretto in questa PR (Check 6, date 2027-03-05) |
+| 4 | Skill divergente da AGENTS.md su CRITICO | Media-Alta | Corretto in questa PR (SKILL.md, Check 3) |
+| 5 | Loop di auto-miglioramento sotto-alimentato | Media | Aperto: SELF_IMPROVEMENT_LOG #17, NEXT_SESSION |
+| 6 | Tre definizioni di LIGHT | Media | Corretto in questa PR (canonica: `4_AI_AGENT` A) |
+| 7 | Voto composito contraddittorio (7.1 / 6.7) | Media | Corretto in questa PR |
+| 8 | Date di review scadute | Media | Corretto in questa PR |
+| 9 | Working tree sporca, NEXT_SESSION non allineato | Media | Corretto in questa PR (NEXT_SESSION aggiornato) |
+| 10 | Schema di versione del tag non definito | Media | Corretto in questa PR (`0_META` versioning) |
+| 11 | Check 1 ignora le ancore dei link | Bassa | Aperto: TD-003 |
+| 12 | 1_DESIGN caricato intero per i Pilastri 1-2 | Bassa | Aperto: TD-005 |
+| 13 | Cosmetici/gergo (BENCHMARK.md, "Elephant-Goldfish") | Bassa | Aperto, non tracciato |
+
+**Metodo**: sub-agent senza contesto di sessione, sola lettura, su copia in /tmp per le prove di mutazione. Comandi eseguiti: `check_consistency.sh` (anche con `INCLUDE_STALENESS_CHECK=1` e variante CI senza denylist), `test_hooks.sh` (64/64), `actionlint`, `git log`/`git diff --shortstat`, `wc`, `grep`. Link rotto, versione disallineata e termine di denylist iniettati: tutti rilevati.
+
+**Non verificato**: fatti esterni (SHA pinnati, licenze, versioni BMAD, affermazioni AWS/Google; `gh api` rifiutato); esistenza di tag, PR e secret su GitHub; gitleaks (non installato); hook in sessione reale e fallback BSD di `date`; comportamento reale di un agente che segue AGENTS.md; copertura della denylist locale; job `alarm` mai esercitato.
 
 Audit del 2026-07-24 (auditor: owner manuale) applicando i **9 Pilastri di `1_DESIGN`** al manuale stesso (`0_META` Area C), dopo l'introduzione del layer `6_STRATEGY`.
 

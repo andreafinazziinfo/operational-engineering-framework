@@ -6,13 +6,15 @@
 
 ## 1. È davvero LIGHT? (tutti veri)
 
-- [ ] Durata stimata **< 2 h**
+La definizione di LIGHT è quella di [4_AI_AGENT](./4_AI_AGENT_FRAMEWORK.md) sez. A (< 2 h, nessun tocco a security / denaro / dati prod): non se ne dà qui una alternativa. Le condizioni sotto sono **condizioni in più per restare in questa pagina** senza caricare altro:
+
+- [ ] Rispetta la definizione LIGHT di `4_AI_AGENT` sez. A
 - [ ] **Reversibile** con un revert (nessuna migrazione dati, nessun cambio di schema/contratto API)
-- [ ] **Nessun** tocco a security, credenziali, denaro, produzione, infra condivisa
+- [ ] **Nessun** tocco a credenziali, infra condivisa
 - [ ] Nessuna decisione architetturale (se serve un ADR, non è LIGHT)
 - [ ] Codebase già noto (se è la prima volta su un legacy: serve prima `5_BROWNFIELD` ASSESSMENT)
 
-Un solo "no" → non è LIGHT. In dubbio, **dichiara l'incertezza e scegli il tier più alto**: mai assumere quello più leggero.
+Un solo "no" → non resti in questa pagina (carica il tier superiore). In dubbio, **dichiara l'incertezza e scegli il tier più alto**: mai assumere quello più leggero.
 
 ## 2. Passi
 
