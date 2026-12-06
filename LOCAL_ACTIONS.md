@@ -18,17 +18,18 @@
 ## A. Dal telefono (app GitHub o browser)
 
 ### A1. Pulizia branch (2 min)
-- [ ] Cancellare i branch `audit/fase-0-1`, `audit/fase-3-ci` e `fix/ci-to-main`: già verificato che tutto il loro contenuto è su `main`. La sessione cloud non può farlo (il proxy blocca la cancellazione dei branch). Dall'app: repo → Branches → cestino accanto a ciascuno. Se resta anche `dependabot/github_actions/actions/checkout-7.0.1`, cancella anche quello (PR #4 già unita)
+- [ ] Cancellare i branch `audit/fase-0-1`, `audit/fase-3-ci`, `fix/ci-to-main`, `audit/self-audit-2026-q4` e `docs/handover-2026-12-06` (dopo il merge della sua PR): già verificato che tutto il loro contenuto è su `main`. La sessione cloud non può farlo (il proxy blocca la cancellazione dei branch). Dall'app: repo → Branches → cestino accanto a ciascuno. Se resta anche `dependabot/github_actions/actions/checkout-7.0.1`, cancella anche quello (PR #4 già unita)
 
 ### A1b. Unire le 2 PR di Dependabot
 - [x] **Fatto 2026-12-05**, CI verde su `main` dopo il merge. Merge della PR **#4** (`actions/checkout` 4.4.0 → 7.0.1) e della **#5** (`gitleaks-action` 2.3.9 → 3.0.0). Le versioni attuali girano su Node 20, che secondo il README di gitleaks-action GitHub ha rimosso dai runner a settembre 2026. Verificato il 2026-12-04: nessuna modifica incompatibile per questo repo (v3 cambia solo il runtime; v7 blocca solo `pull_request_target`/`workflow_run`, che qui non si usano), CI verde su entrambe
 
 ### A2. Secret per il controllo dei nomi (5 min)
 - [ ] Settings → Secrets and variables → Actions → New repository secret, nome `LEAK_DENYLIST`, valore: un termine per riga (nomi dei tuoi progetti, host, provider, luoghi che non devono finire nel manuale). Senza secret il Check 5 fa **fallire la CI di `main`** (dal 2026-12-05; nelle pull_request resta SKIP, dichiarato nella riga RISULTATO).
+- [ ] Subito dopo: Actions → **Manual consistency check** → Run workflow (branch `main`). La CI torna verde e il job `alarm` **chiude da solo l'issue #7** (la chiude solo quando passa anche il controllo settimanale, che il lancio manuale esegue). Se non si chiude, è un bug dell'allarme: dillo alla prossima sessione cloud
 
 ### A3. Notifiche (3 min)
 - [ ] Nell'app GitHub: Settings → Notifications → attive le push per **Assigned** (l'allarme `ci-alarm` arriva come issue assegnato a te, [doc](https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications))
-- [ ] Al primo issue `ci-alarm` reale: verificare che la notifica sia arrivata davvero
+- [ ] Il primo issue `ci-alarm` reale è la **#7** (2026-12-06, assegnata a te, causa: secret mancante): ti è arrivata la notifica sul telefono? Se no, controlla le impostazioni sopra
 
 ### A4. Prima release (5 min)
 - [x] Fatta: `v1.7.0` (2026-12-03). Per le prossime: Actions → **Release** → Run workflow, `version` = la nuova versione (es. `v1.8.0`). Il workflow riesegue i check e crea tag e release con le note del CHANGELOG. L'app permette di lanciare i workflow ([changelog GitHub](https://github.blog/changelog/2024-07-30-run-workflows-set-as-workflow_dispatch-manually)); se non mostra il campo `version`, usa il browser del telefono in modalità desktop
