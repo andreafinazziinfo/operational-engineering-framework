@@ -2,6 +2,13 @@
 
 Formato basato su [Keep a Changelog](https://keepachangelog.com/). Le versioni seguono ogni singolo documento; questo file traccia le modifiche al **set completo**.
 
+## [2026-12-22] — Debito TD-003 e TD-005 chiusi
+
+### Cambiato
+- `4_AI_AGENT` **v1.9** — sez. B: su STANDARD si leggono solo i Pilastri 1-2 di `1_DESIGN` (confini per heading); "Compatibile con" aggiornato negli altri file
+- `scripts/check_consistency.sh` Check 1: verifica anche le ancore dei link verso file `.md`
+- Riferimenti a `BENCHMARK.md` nel log e nota su Elephant-Goldfish (self-audit 2026-Q4, problema #13)
+
 ## [2026-12-05] — Self-audit 2026-Q4: check che non passano in silenzio, voto ufficiale 5.7/10
 
 ### Cambiato

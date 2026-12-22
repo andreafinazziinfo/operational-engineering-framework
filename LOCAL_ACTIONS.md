@@ -18,7 +18,7 @@
 ## A. Dal telefono (app GitHub o browser)
 
 ### A1. Pulizia branch (2 min)
-- [ ] Cancellare i branch `audit/fase-0-1`, `audit/fase-3-ci`, `fix/ci-to-main`, `audit/self-audit-2026-q4` e `docs/handover-2026-12-06` (dopo il merge della sua PR): già verificato che tutto il loro contenuto è su `main`. La sessione cloud non può farlo (il proxy blocca la cancellazione dei branch). Dall'app: repo → Branches → cestino accanto a ciascuno. Se resta anche `dependabot/github_actions/actions/checkout-7.0.1`, cancella anche quello (PR #4 già unita)
+- [ ] Cancellare `audit/fase-0-1`, `audit/fase-3-ci`, `fix/ci-to-main`, `audit/self-audit-2026-q4`, `docs/handover-2026-12-06` e `dependabot/github_actions/actions/checkout-7.0.1` (contenuto già su `main`). Dopo il merge anche `fix/td-003-anchor-check`, `docs/td-005-standard-loading`, `docs/audit-13-cosmetics`, `docs/handover-2026-12-22`. Dall'app: repo → Branches → cestino (la sessione cloud non può)
 
 ### A1b. Unire le 2 PR di Dependabot
 - [x] **Fatto 2026-12-05**, CI verde su `main` dopo il merge. Merge della PR **#4** (`actions/checkout` 4.4.0 → 7.0.1) e della **#5** (`gitleaks-action` 2.3.9 → 3.0.0). Le versioni attuali girano su Node 20, che secondo il README di gitleaks-action GitHub ha rimosso dai runner a settembre 2026. Verificato il 2026-12-04: nessuna modifica incompatibile per questo repo (v3 cambia solo il runtime; v7 blocca solo `pull_request_target`/`workflow_run`, che qui non si usano), CI verde su entrambe
@@ -33,6 +33,9 @@
 
 ### A4. Prima release (5 min)
 - [x] Fatta: `v1.7.0` (2026-12-03). Per le prossime: Actions → **Release** → Run workflow, `version` = la nuova versione (es. `v1.8.0`). Il workflow riesegue i check e crea tag e release con le note del CHANGELOG. L'app permette di lanciare i workflow ([changelog GitHub](https://github.blog/changelog/2024-07-30-run-workflows-set-as-workflow_dispatch-manually)); se non mostra il campo `version`, usa il browser del telefono in modalità desktop
+
+### A6. Release `v1.7.1` (3 min, dopo A2 e il merge delle PR #9, #10, #11 e di quella di handover)
+- [ ] Actions → **Release** → Run workflow, `version` = `v1.7.1`. Senza il secret di A2 il workflow fallisce sul Check 5
 
 ### A5. Decisione sulla storia pubblica (decisione irreversibile)
 ADR-014 e ADR-015 non sono più nel repo ma restano leggibili nella storia git pubblica.
@@ -85,8 +88,8 @@ I nomi dei due progetti non sono scritti nel manuale (Pilastro 8), quindi una se
 
 ```bash
 git -C docs/framework fetch --tags
-git -C docs/framework checkout v1.7.0
-git add docs/framework && git commit -m "chore: pin framework to v1.7.0"
+git -C docs/framework checkout v1.7.1   # o v1.7.0 se la release A6 non è ancora fatta
+git add docs/framework && git commit -m "chore: pin framework to the latest release"
 ```
 
 - [ ] Fork 1 aggiornato · [ ] Fork 2 aggiornato

@@ -93,9 +93,9 @@ Le leve ancora costruibili (righe 3, 6, 9) non richiedono di costruire altro —
 | 8 | Date di review scadute | Media | Corretto in questa PR |
 | 9 | Working tree sporca, NEXT_SESSION non allineato | Media | Corretto in questa PR (NEXT_SESSION aggiornato) |
 | 10 | Schema di versione del tag non definito | Media | Corretto in questa PR (`0_META` versioning) |
-| 11 | Check 1 ignora le ancore dei link | Bassa | Aperto: TD-003 |
-| 12 | 1_DESIGN caricato intero per i Pilastri 1-2 | Bassa | Aperto: TD-005 |
-| 13 | Cosmetici/gergo (BENCHMARK.md, "Elephant-Goldfish") | Bassa | Aperto, non tracciato |
+| 11 | Check 1 ignora le ancore dei link | Bassa | Corretto 2026-12-22 (PR #9): TD-003 chiuso |
+| 12 | 1_DESIGN caricato intero per i Pilastri 1-2 | Bassa | Corretto 2026-12-22 (PR #10): TD-005 chiuso |
+| 13 | Cosmetici/gergo (BENCHMARK.md, "Elephant-Goldfish") | Bassa | Corretto 2026-12-22 (PR #11) |
 
 **Metodo**: sub-agent senza contesto di sessione, sola lettura, su copia in /tmp per le prove di mutazione. Comandi eseguiti: `check_consistency.sh` (anche con `INCLUDE_STALENESS_CHECK=1` e variante CI senza denylist), `test_hooks.sh` (64/64), `actionlint`, `git log`/`git diff --shortstat`, `wc`, `grep`. Link rotto, versione disallineata e termine di denylist iniettati: tutti rilevati.
 
