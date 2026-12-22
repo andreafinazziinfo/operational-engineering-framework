@@ -1,6 +1,6 @@
 # Self-Improvement Log
 
-**Scopo**: chiude la dimensione 9 di [HEALTH.md](./HEALTH.md) (ex BENCHMARK.md) ("Loop di verifica efficacia") — un registro di incidenti/gap **reali**, non ipotetici, e cosa è cambiato nel manuale come conseguenza diretta. Diverso da [TECHNICAL_DEBT_LEDGER.md](./TECHNICAL_DEBT_LEDGER.md) (quello traccia scorciatoie **non ancora** risolte); questo traccia lezioni **già chiuse** con un cambiamento verificabile.
+**Scopo**: chiude la dimensione 9 di [HEALTH.md](./HEALTH.md) (ex `BENCHMARK.md`), "Loop di verifica efficacia", — un registro di incidenti/gap **reali**, non ipotetici, e cosa è cambiato nel manuale come conseguenza diretta. Diverso da [TECHNICAL_DEBT_LEDGER.md](./TECHNICAL_DEBT_LEDGER.md) (quello traccia scorciatoie **non ancora** risolte); questo traccia lezioni **già chiuse** con un cambiamento verificabile.
 
 **Owner**: owner manuale · **Revisione**: ad ogni self-audit trimestrale (`0_META` Area C)
 
