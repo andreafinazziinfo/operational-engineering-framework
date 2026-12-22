@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Verifica meccanica del manuale — link relativi rotti, versioni "Compatibile con" disallineate,
+# Verifica meccanica del manuale — link relativi e ancore rotti, versioni "Compatibile con" disallineate,
 # copertura skill, staleness del log (opzionale), riferimenti a progetti specifici (denylist).
 #
 # Perché esiste: il self-audit 2026-07-24 aveva dichiarato "✅ Eseguito" un fix di link mai
@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.." || exit 2
 FAIL=0
 SKIPPED=""   # check saltati: la riga RISULTATO li dichiara, "pulito" da solo non basta
 
-echo "=== 1. Link relativi rotti ==="
+echo "=== 1. Link relativi e ancore rotti ==="
 # Un solo processo python3 in batch invece di uno per link (~615 link nel repo):
 # la versione precedente spawnava un subprocess per link, ~19s totali su questa
 # macchina — abbastanza da far scadere il timeout dell'hook PostToolUse
@@ -30,22 +30,65 @@ while IFS= read -r -d '' f; do
   done < <(grep -oE '\]\(\.[^)]+\)' "$f" 2>/dev/null | sed -E 's/^\]\((.*)\)$/\1/' | sed 's/#.*//' | sort -u)
 done < <(find . -name "*.md" -not -path "./.git/*" -print0)
 
-if [ -s "$PAIRS_FILE" ]; then
-  while IFS=$'\t' read -r broken_f broken_link; do
-    echo "BROKEN: $broken_f -> $broken_link"
-    BROKEN_LINKS=$((BROKEN_LINKS + 1))
-  done < <(python3 -c "
-import os, sys
-for line in sys.stdin:
-    line = line.rstrip('\n')
-    if not line:
-        continue
-    f, d, link = line.split('\t')
-    target = os.path.normpath(os.path.join(d, link))
-    if not os.path.exists(target):
-        print(f + '\t' + link)
-" < "$PAIRS_FILE")
-fi
+# Il blocco python fa anche il controllo delle ancore (#sezione, TD-003) sui target .md, con gli slug
+# come li genera GitHub. Il codice è tra apici singoli per la shell: non usarne nel sorgente python.
+while IFS=$'\t' read -r broken_f broken_link; do
+  echo "BROKEN: $broken_f -> $broken_link"
+  BROKEN_LINKS=$((BROKEN_LINKS + 1))
+done < <(PYTHONIOENCODING=utf-8 python3 -c '
+import html, io, os, re, sys, unicodedata
+from urllib.parse import unquote
+for line in io.TextIOWrapper(sys.stdin.buffer, encoding="utf-8"):
+    f, d, link = line.rstrip("\n").split("\t")
+    if not os.path.exists(os.path.normpath(os.path.join(d, link))):
+        print(f + "\t" + link)
+
+def prose(path):  # testo senza blocchi di codice e commenti HTML
+    out, fence = [], None
+    for line in io.open(path, encoding="utf-8-sig", errors="replace"):
+        m = re.match(r"[ \t>]*(`{3,}(?=[^`]*$)|~{3,})(.*)", line)
+        if fence:
+            if m and m[1].startswith(fence) and not m[2].strip():
+                fence = None
+        elif m:
+            fence = m[1]
+        else:
+            out.append(line)
+    return re.sub(r"<!--.*?-->", "", "".join(out), flags=re.S)
+
+def slug(title):
+    title = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", title)
+    parts = re.split(r"(`+)(.*?)\1", re.sub(r"\[((?:[^\[\]]|\[[^\]]*\])*)\]\([^)]*\)", r"\1", title))
+    for i in range(0, len(parts), 3):  # fuori dal codice: via tag HTML ed enfasi con _
+        parts[i] = html.unescape(re.sub(r"(?<!\w)(_+)(?=\S)(.*?\S)\1(?!\w)", r"\2", re.sub(r"</?[A-Za-z][^>]*>", "", parts[i])))
+    text = "".join(p for i, p in enumerate(parts) if i % 3 != 1).strip().lower()
+    return "".join(c for c in text if c in "- " or unicodedata.category(c)[0] in "LM" or unicodedata.category(c) in ("Nd", "Nl", "Pc")).replace(" ", "-")
+
+cache = {}
+def anchors(path):
+    if path not in cache:
+        text, found, count = prose(path), set(), {}
+        for title in re.findall(r"^(?: {0,3}>)* {0,3}#{1,6}[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$", text, re.M):
+            base = new = slug(title)
+            while new in found:
+                count[base] = count.get(base, 0) + 1
+                new = base + "-" + str(count[base])
+            found.add(new)
+        cache[path] = found.union(re.findall(r"<a\s[^>]*?\b(?:id|name)=[\x22\x27]([^\x22\x27]+)", text))
+    return cache[path]
+
+for root, dirs, files in os.walk("."):
+    dirs[:] = [x for x in dirs if x != ".git"]
+    for f in (os.path.join(root, n) for n in files if n.endswith(".md")):
+        body = re.sub(r"(`+).*?\1", "", prose(f))
+        for link in sorted(set(re.findall(r"\]\(\s*<?([^)\s>]*#[^)\s>]*)", body))):
+            path, anchor = link.split("#", 1)
+            target = os.path.normpath(os.path.join(root, unquote(path))) if path else f
+            if "://" in path or not anchor or not target.endswith(".md") or not os.path.isfile(target):
+                continue
+            if unquote(anchor) not in anchors(target):
+                print(f + "\t" + link)
+' < "$PAIRS_FILE")
 rm -f "$PAIRS_FILE"
 
 if [ "$BROKEN_LINKS" -eq 0 ]; then
