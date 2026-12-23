@@ -9,7 +9,7 @@ English: [README.en.md](./README.en.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Docs](https://img.shields.io/badge/docs-8%20frameworks-2ea44f)](./0_META_FRAMEWORK.md)
 [![Executive](https://img.shields.io/badge/executive-13%20artefatti-purple)](./executive/README.md)
-[![Last review](https://img.shields.io/badge/review-2026--12--03-informational)](./CHANGELOG.md)
+[![Last review](https://img.shields.io/badge/review-2026--12--23-informational)](./CHANGELOG.md)
 [![Maturity target](https://img.shields.io/badge/maturity%20target-%E2%89%A5%203-orange)](./FRAMEWORK_MATURITY.md)
 
 </div>
@@ -105,7 +105,7 @@ Review trimestrale con [FRAMEWORK_MATURITY](./FRAMEWORK_MATURITY.md) — target 
 | [FRAMEWORK_MATURITY](./FRAMEWORK_MATURITY.md) · [TECHNICAL_DEBT_LEDGER](./TECHNICAL_DEBT_LEDGER.md) | Adozione 0–5 (progetto e org) · debito live |
 | [HEALTH](./HEALTH.md) · [SELF_IMPROVEMENT_LOG](./SELF_IMPROVEMENT_LOG.md) · [NEXT_SESSION](./NEXT_SESSION.md) | Stato di salute del manuale (confronto esterno + self-audit) · incidenti reali · handover |
 | [ADOPTION_GUIDE](./ADOPTION_GUIDE.md) · [HOOKS_ENFORCEMENT_PLAN](./HOOKS_ENFORCEMENT_PLAN.md) · [executive/](./executive/README.md) | Adozione via submodule · piano Hooks · 13 artefatti C-level |
-| `scripts/check_consistency.sh` · `.github/workflows/` · `.claude/` | Verifica meccanica (link, versioni, copertura skill) · CI · skill e hooks Claude Code |
+| `scripts/check_consistency.sh` · `.github/workflows/` · `.claude/` | Verifica meccanica (link e ancore, versioni, copertura skill, denylist) · CI · skill e hooks Claude Code |
 
 ## Governance e licenza
 
