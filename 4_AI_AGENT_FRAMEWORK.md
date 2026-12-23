@@ -5,8 +5,8 @@
 **Alias canonico**: `4_AI_AGENT`  
 **File**: `4_AI_AGENT_FRAMEWORK.md`  
 **Prerequisito**: Esistono `0_META`, `6_STRATEGY`, `1_DESIGN`, `2_EXECUTION`, `3_OPERATIONS`, `5_BROWNFIELD`, `7_COLLABORATION` (vedi [README.md](./README.md))  
-**Versione**: 1.8  
-**Ultima modifica**: 2026-12-03  
+**Versione**: 1.9  
+**Ultima modifica**: 2026-12-22  
 **Compatibile con**: `0_META` v1.7, `6_STRATEGY` v1.0, `1_DESIGN` v3.4, `2_EXECUTION` v2.3, `3_OPERATIONS` v1.1, `5_BROWNFIELD` v1.1, `7_COLLABORATION` v1.3  
 **Relazione con `7_COLLABORATION`**: questo documento governa come un agente applica il manuale a **un task** (cadenza per-task). `7_COLLABORATION` governa come owner e agente(i) lavorano insieme **nel tempo**, attraverso sessioni (cadenza per-sessione) — caricalo una volta a inizio sessione, prima del primo task.  
 **Differenza col Meta-Governance**: `0_META` governa **il contenuto** del manuale (chi lo modifica, quando). Questo documento governa **come** un agente AI lo **legge e lo usa** in una sessione di lavoro reale.
@@ -85,6 +85,7 @@ Un framework scritto per un umano non è automaticamente utilizzabile da un agen
 - [ ] **STRATEGY** (portfolio, roadmap, risk, FinOps) → [6_STRATEGY_FRAMEWORK.md](./6_STRATEGY_FRAMEWORK.md) + artefatto `executive/` pertinente · **non** sostituisce Discovery
 - [ ] **GREENFIELD** + LIGHT → `2_EXECUTION` B + D
 - [ ] **GREENFIELD** + STANDARD → `1_DESIGN` 1–2 + `2_EXECUTION`
+  - "`1_DESIGN` 1–2" (ogni task STANDARD) = non caricare il file intero: leggi da `### 1.` fino a `### 3.` escluso (include il template ADR) → `sed -n '/^### 1\./,/^### 3\./{/^### 3\./!p;}' 1_DESIGN_FRAMEWORK.md`
 - [ ] **GREENFIELD** + CRITICO → `1_DESIGN` + `2_EXECUTION` + `3_OPERATIONS` B + C + [DEFINITION_OF_DONE.md](./DEFINITION_OF_DONE.md) + [security/THREAT_MODEL_TEMPLATE.md](./security/THREAT_MODEL_TEMPLATE.md)
 - [ ] **BROWNFIELD** + ASSESSMENT → `5_BROWNFIELD` Area A (+ E se prod) · **non** altri framework salvo lettura
 - [ ] **BROWNFIELD** + INCREMENTAL → `5_BROWNFIELD` area pertinente (B/C/D/E) + tier task frameworks
