@@ -97,6 +97,8 @@ git add docs/framework && git commit -m "chore: pin framework to the latest rele
 - [ ] Facoltativo: nei fork tecnici, escludere `executive/` con lo sparse-checkout descritto in `ADOPTION_GUIDE.md`
 
 ### B5. Elephant-Goldfish come revisore esterno (30 min, prova)
+Elephant-Goldfish è un plugin Claude Code di revisione "a occhi freschi" (repo GitHub `google/elephant-goldfish-model`).
+
 In un terminale con Claude Code installato:
 
 ```bash

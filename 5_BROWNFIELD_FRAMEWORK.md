@@ -7,7 +7,7 @@
 **Prerequisito**: Conoscenza di `1_DESIGN`, `2_EXECUTION`, `3_OPERATIONS` · invocazione via `4_AI_AGENT`  
 **Versione**: 1.1  
 **Ultima modifica**: 2026-09-04  
-**Compatibile con**: `0_META` v1.7, `1_DESIGN` v3.4, `2_EXECUTION` v2.3, `3_OPERATIONS` v1.1, `4_AI_AGENT` v1.8, `7_COLLABORATION` v1.3  
+**Compatibile con**: `0_META` v1.7, `1_DESIGN` v3.4, `2_EXECUTION` v2.3, `3_OPERATIONS` v1.1, `4_AI_AGENT` v1.9, `7_COLLABORATION` v1.3  
 
 ---
 
