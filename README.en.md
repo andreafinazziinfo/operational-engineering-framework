@@ -10,7 +10,7 @@ Core ideas:
 
 - **Tiers**: LIGHT (under 2 h, reversible, non-critical), STANDARD, CRITICAL (security, production, money). The tier decides which checklists apply.
 - **Greenfield vs brownfield**: new systems go through `1_DESIGN` (nine design pillars); existing ones start with a `5_BROWNFIELD` assessment.
-- **Mechanical checks**: a script and CI verify broken links, version consistency and skill coverage, so the manual does not rely on self-declared "done".
+- **Mechanical checks**: a script and CI verify broken links and anchors, version consistency and skill coverage, so the manual does not rely on self-declared "done".
 - **Anti-over-building**: add only what solves an observed problem, in the simplest way.
 
 ## Who it is for

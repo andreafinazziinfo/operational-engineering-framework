@@ -1,19 +1,19 @@
 # Handover — Prossima Sessione
 
-**Ultima sessione**: 2026-12-22 (TD-003, TD-005, self-audit #13) · **Da sovrascrivere** a fine di ogni sessione futura (`7_COLLABORATION` Area A) — non è un log che cresce, è lo stato attuale.
+**Ultima sessione**: 2026-12-23 (TD-003, TD-005, self-audit #13) · **Da sovrascrivere** a fine di ogni sessione futura (`7_COLLABORATION` Area A) — non è un log che cresce, è lo stato attuale.
 
 ---
 
-## 📍 Stato al 2026-12-22
+## 📍 Stato al 2026-12-23
 
-- PR aperte da unire, in ordine qualsiasi: **#9** (ancore nel Check 1), **#10** (`4_AI_AGENT` v1.9), **#11** (self-audit #13). Poi, **per ultima**, la PR di questo handover: dichiara chiusi TD-003/005, veri solo dopo #9 e #10.
+- PR **#9** (ancore nel Check 1), **#10** (`4_AI_AGENT` v1.9), **#11** (self-audit #13) e **#12** (handover e README) unite in `main` il 2026-12-23, su autorizzazione dell'owner. TD-003 e TD-005 chiusi.
 - **CI di `main` rossa** e **issue #7 aperta**: manca ancora il secret `LEAK_DENYLIST` (log del run del 2026-12-21). Il job `alarm` funziona: commenta l'issue a ogni run rosso.
 - Ultima release `v1.7.0`. `v1.7.1` proposta: [LOCAL_ACTIONS.md](./LOCAL_ACTIONS.md) A6, bloccata da A2.
 - **Scadenza**: l'ultima voce di `SELF_IMPROVEMENT_LOG.md` è del 2026-12-05; dal 2027-01-05 in poi il controllo settimanale segnala anche l'inattività (LOCAL_ACTIONS B6). Non aggiungere voci solo per spegnerlo.
 
 ## 🎯 Primo task esplicito
 
-1. **Owner**: LOCAL_ACTIONS A2 (secret + Run workflow), merge delle PR, A1, A6, A5, poi la parte B dal PC.
+1. **Owner**: LOCAL_ACTIONS A2 (secret + Run workflow), A1, A6, A5, poi la parte B dal PC.
 2. **Sessione cloud**: incolla il prompt qui sotto.
 
 ---

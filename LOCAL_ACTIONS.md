@@ -18,7 +18,7 @@
 ## A. Dal telefono (app GitHub o browser)
 
 ### A1. Pulizia branch (2 min)
-- [ ] Cancellare `audit/fase-0-1`, `audit/fase-3-ci`, `fix/ci-to-main`, `audit/self-audit-2026-q4`, `docs/handover-2026-12-06` e `dependabot/github_actions/actions/checkout-7.0.1` (contenuto già su `main`). Dopo il merge anche `fix/td-003-anchor-check`, `docs/td-005-standard-loading`, `docs/audit-13-cosmetics`, `docs/handover-2026-12-22`. Dall'app: repo → Branches → cestino (la sessione cloud non può)
+- [ ] Cancellare `audit/fase-0-1`, `audit/fase-3-ci`, `fix/ci-to-main`, `audit/self-audit-2026-q4`, `docs/handover-2026-12-06` e `dependabot/github_actions/actions/checkout-7.0.1` (contenuto già su `main`). Cancellare anche `fix/td-003-anchor-check`, `docs/td-005-standard-loading`, `docs/audit-13-cosmetics`, `docs/handover-2026-12-22`. Dall'app: repo → Branches → cestino (la sessione cloud non può)
 
 ### A1b. Unire le 2 PR di Dependabot
 - [x] **Fatto 2026-12-05**, CI verde su `main` dopo il merge. Merge della PR **#4** (`actions/checkout` 4.4.0 → 7.0.1) e della **#5** (`gitleaks-action` 2.3.9 → 3.0.0). Le versioni attuali girano su Node 20, che secondo il README di gitleaks-action GitHub ha rimosso dai runner a settembre 2026. Verificato il 2026-12-04: nessuna modifica incompatibile per questo repo (v3 cambia solo il runtime; v7 blocca solo `pull_request_target`/`workflow_run`, che qui non si usano), CI verde su entrambe
@@ -34,7 +34,7 @@
 ### A4. Prima release (5 min)
 - [x] Fatta: `v1.7.0` (2026-12-03). Per le prossime: Actions → **Release** → Run workflow, `version` = la nuova versione (es. `v1.8.0`). Il workflow riesegue i check e crea tag e release con le note del CHANGELOG. L'app permette di lanciare i workflow ([changelog GitHub](https://github.blog/changelog/2024-07-30-run-workflows-set-as-workflow_dispatch-manually)); se non mostra il campo `version`, usa il browser del telefono in modalità desktop
 
-### A6. Release `v1.7.1` (3 min, dopo A2 e il merge delle PR #9, #10, #11 e di quella di handover)
+### A6. Release `v1.7.1` (3 min, dopo A2)
 - [ ] Actions → **Release** → Run workflow, `version` = `v1.7.1`. Senza il secret di A2 il workflow fallisce sul Check 5
 
 ### A5. Decisione sulla storia pubblica (decisione irreversibile)
